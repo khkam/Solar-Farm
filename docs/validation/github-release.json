@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/khkam/Solar-Farm/releases/tag/dataset-v3",
+  "tag": "dataset-v3",
+  "published_at": "2026-12-03T11:55:38Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 82,
+      "digest": "sha256:6d740c4d23cb2f79e2622f58a9bffb27f9e129050687cda6016f9cf1fa56a845",
+      "browser_download_url": "https://github.com/khkam/Solar-Farm/releases/download/dataset-v3/SHA256SUMS.txt"
+    },
+    {
+      "name": "vsf-out-v3.zip",
+      "size": 112013014,
+      "digest": "sha256:23e091dbf4159b284df25b747f533ad204bbe07f058c2f3c86b9a0aec4d9ca74",
+      "browser_download_url": "https://github.com/khkam/Solar-Farm/releases/download/dataset-v3/vsf-out-v3.zip"
+    }
+  ]
+}

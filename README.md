@@ -95,4 +95,4 @@ python vsf-dummy-data/gen/scan_physics.py vsf-dummy-data/out-v3
 python docs/verify_architecture.py
 ```
 
-大体积运行库、旧数据副本、虚拟环境、缓存、凭证和构建输出保留在本机并由 `.gitignore` 排除，不进入仓库。上传范围及本机归整说明见 [仓库交接说明](docs/REPOSITORY.md)。
+旧数据副本与重复验证运行库已清理，正式源包仅保留out-v3；虚拟环境、缓存、凭证、当前运行状态和构建输出由 `.gitignore` 排除，不进入仓库。上传范围及本机归整说明见 [仓库交接说明](docs/REPOSITORY.md)。

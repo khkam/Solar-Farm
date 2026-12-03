@@ -6,6 +6,7 @@
 - 正式out-v3：生成器验收通过，61项[结构/数据检查](dataset-v3-audit.json)与14项[物理检查](dataset-v3-physics.json)全部通过。
 - 架构HTML：50 HTTP接口、35工具及pe27/ops24/mgr27与源代码、导出契约一致。
 - Release压缩包：约106.8MiB，ZIP完整性通过；[校验清单](dataset-v3-manifest.json)记录数据库及压缩包SHA-256。
+- 已发布[dataset-v3 Release](https://github.com/khkam/Solar-Farm/releases/tag/dataset-v3)；两个附件的GitHub服务端SHA-256均与本机匹配，见[发布验证元数据](github-release.json)。
 - 待上传文件检查排除了角色凭证、运行库、环境与缓存；已检查当前本机凭证值和常见密钥格式是否泄漏。
 
 根据用户要求，旧out/out-v2及复现副本、重复验证运行数据库已清理，释放20.72GiB；正式源包仅保留out-v3。[清理记录](cleanup-summary.json)列明相对路径和大小。
