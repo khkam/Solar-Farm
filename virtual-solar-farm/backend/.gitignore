@@ -1,0 +1,10 @@
+.venv/
+var/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.log
+.env
+build/
+dist/
+agent-tools/response_examples.local.json

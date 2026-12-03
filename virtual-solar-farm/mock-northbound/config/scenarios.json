@@ -1,0 +1,111 @@
+{
+  "demo": {
+    "description": "14 days of history leading into the hackathon story. Dust builds up on INV-09 PV7-PV12 during a dry spell from 26 Nov. The live clock starts 29 Nov 09:45; at 60x speed the 15%-below-baseline rule fires within a minute or two of real time. Earlier days carry decoy incidents so an agent has to tell them apart.",
+    "epoch": "2026-11-15",
+    "clock_start": "2026-11-29T09:45:00+08:00",
+    "seed": 2026,
+    "weather_overrides": {
+      "2026-11-20": "convective",
+      "2026-11-21": "overcast",
+      "2026-11-26": "partly_dry",
+      "2026-11-27": "partly_dry",
+      "2026-11-28": "clear",
+      "2026-11-29": "clear",
+      "2026-11-30": "convective"
+    },
+    "faults": [
+      {
+        "id": "F-0105",
+        "type": "shading",
+        "inverter": 2,
+        "strings": [
+          1,
+          2
+        ],
+        "hours": [
+          7.6,
+          8.9
+        ],
+        "depth": 0.55,
+        "start": "2026-11-15T00:00:00+08:00",
+        "end": null,
+        "note": "Recurring morning shade from a new lamp pole. No alarm. Decoy: low ratio only before 09:00."
+      },
+      {
+        "id": "F-0101",
+        "type": "string_open",
+        "inverter": 5,
+        "strings": [
+          14
+        ],
+        "start": "2026-11-18T09:20:00+08:00",
+        "end": "2026-11-18T15:45:00+08:00",
+        "note": "Burnt MC4 connector, replaced the same afternoon. Raises an alarm."
+      },
+      {
+        "id": "F-0102",
+        "type": "curtailment",
+        "cap_kw": 1500,
+        "start": "2026-11-19T11:30:00+08:00",
+        "end": "2026-11-19T14:00:00+08:00",
+        "note": "Grid operator export limit. Every inverter goes to state 513 at the same time."
+      },
+      {
+        "id": "F-0103",
+        "type": "comm_loss",
+        "inverter": 3,
+        "start": "2026-11-22T10:05:00+08:00",
+        "end": "2026-11-22T10:40:00+08:00",
+        "note": "SmartLogger link drop. Energy still produced, data missing."
+      },
+      {
+        "id": "F-0104",
+        "type": "inverter_overtemp",
+        "inverter": 11,
+        "extra_c": 26,
+        "start": "2026-11-24T11:00:00+08:00",
+        "end": "2026-11-24T16:30:00+08:00",
+        "note": "Cooling fan fault. Internal temperature climbs, inverter self-derates (state 514)."
+      },
+      {
+        "id": "F-0150",
+        "type": "module_hotspot",
+        "inverter": 12,
+        "string": 3,
+        "module": 14,
+        "loss": 0.35,
+        "start": "2026-11-27T10:00:00+08:00",
+        "end": null,
+        "note": "Cracked cell creates a hotspot on one module. String drop is only ~1.6%, below the string rule; only optimizer data (power and temperature of OPT-12-03-14) shows it."
+      },
+      {
+        "id": "F-0142",
+        "type": "soiling",
+        "inverter": 9,
+        "strings": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "rate_per_day": 0.056,
+        "rain_washoff_per_mm": 0.0,
+        "start": "2026-11-26T06:00:00+08:00",
+        "end": null,
+        "note": "The demo incident. No alarm: only analytics can catch it."
+      }
+    ],
+    "story_time": "2026-11-29T10:30:00+08:00"
+  },
+  "clean": {
+    "description": "Same plant and weather model, no faults. Use as a baseline.",
+    "epoch": "2026-11-15",
+    "clock_start": "2026-11-29T09:45:00+08:00",
+    "seed": 2026,
+    "weather_overrides": {},
+    "faults": [],
+    "story_time": "2026-11-29T10:30:00+08:00"
+  }
+}

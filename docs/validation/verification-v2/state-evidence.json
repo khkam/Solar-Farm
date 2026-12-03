@@ -1,0 +1,117 @@
+{
+  "main-1796243939542700300": {
+    "optimizer_first_findings": [
+      [
+        1796205600,
+        {
+          "day": "2026-12-02",
+          "evidence_at": "2026-12-02T18:00:00+08:00",
+          "reviewed_devices": 396,
+          "findings": [
+            {
+              "device_id": "INV-12.PV03.M14",
+              "consecutive_comparable_days": 2,
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 340.0,
+              "median_power_ratio": 0.6916956201305537,
+              "median_temperature_delta_c": 13.650000000000002,
+              "hit": true
+            }
+          ],
+          "rule": "At least 120 minutes joint power ratio <0.8 and temperature delta >10 C at irradiance >=500; two comparable days."
+        }
+      ]
+    ],
+    "anomalies": [
+      {
+        "anomaly_id": "ANO-0001",
+        "rule": "string_below_baseline",
+        "targets": [
+          "INV-09.PV07",
+          "INV-09.PV08",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV11",
+          "INV-09.PV12"
+        ],
+        "started_at": "2026-12-05T10:00:00+08:00",
+        "detected_at": "2026-12-05T10:25:00+08:00",
+        "ended_at": "2026-12-05T11:15:00+08:00",
+        "metric": "baseline_ratio",
+        "value": 0.7943548100205141,
+        "threshold": 0.85,
+        "status": "closed",
+        "incident_id": "INC-0001",
+        "recovered_targets": [
+          "INV-09.PV07",
+          "INV-09.PV08",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV11",
+          "INV-09.PV12"
+        ],
+        "remaining_targets": [],
+        "recovery_evidence_at": "2026-12-05T11:15:00+08:00"
+      }
+    ]
+  },
+  "partial-1796243956158845100": {
+    "optimizer_first_findings": [
+      [
+        1796205600,
+        {
+          "day": "2026-12-02",
+          "evidence_at": "2026-12-02T18:00:00+08:00",
+          "reviewed_devices": 396,
+          "findings": [
+            {
+              "device_id": "INV-12.PV03.M14",
+              "consecutive_comparable_days": 2,
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 340.0,
+              "median_power_ratio": 0.6916956201305537,
+              "median_temperature_delta_c": 13.650000000000002,
+              "hit": true
+            }
+          ],
+          "rule": "At least 120 minutes joint power ratio <0.8 and temperature delta >10 C at irradiance >=500; two comparable days."
+        }
+      ]
+    ],
+    "anomalies": [
+      {
+        "anomaly_id": "ANO-0001",
+        "rule": "string_below_baseline",
+        "targets": [
+          "INV-09.PV07",
+          "INV-09.PV08",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV11",
+          "INV-09.PV12"
+        ],
+        "started_at": "2026-12-05T10:00:00+08:00",
+        "detected_at": "2026-12-05T10:25:00+08:00",
+        "ended_at": null,
+        "metric": "baseline_ratio",
+        "value": 0.7943548100205141,
+        "threshold": 0.85,
+        "status": "open",
+        "incident_id": "INC-0001",
+        "recovered_targets": [
+          "INV-09.PV07",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV12"
+        ],
+        "remaining_targets": [
+          "INV-09.PV08",
+          "INV-09.PV11"
+        ],
+        "recovery_evidence_at": "2026-12-05T11:15:00+08:00"
+      }
+    ]
+  }
+}

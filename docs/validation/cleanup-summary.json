@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-03",
+  "kept": "vsf-dummy-data/out-v3",
+  "removed": [
+    {
+      "path": "vsf-dummy-data\\out",
+      "bytes": 630992896
+    },
+    {
+      "path": "vsf-dummy-data\\out-v2",
+      "bytes": 630575104
+    },
+    {
+      "path": "vsf-dummy-data\\out-v2-repro-check",
+      "bytes": 630575104
+    },
+    {
+      "path": "vsf-dummy-data\\out-v3-repro",
+      "bytes": 626966528
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v2\\main-1796243939542700300.sqlite",
+      "bytes": 4225331200
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v2\\main-1796243939542700300.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v2\\partial-1796243956158845100.sqlite",
+      "bytes": 4225331200
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v2\\partial-1796243956158845100.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v3\\main-1796263903314705000.sqlite",
+      "bytes": 4223774720
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v3\\main-1796263903314705000.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v3\\partial-1796263903316704500.sqlite",
+      "bytes": 4223774720
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\verification-v3\\partial-1796263903316704500.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\main-1796283343808520700.sqlite",
+      "bytes": 696471552
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\main-1796283343808520700.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\main-1796283660140205700.sqlite",
+      "bytes": 696471552
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\main-1796283660140205700.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\partial-1796283406695918000.sqlite",
+      "bytes": 696463360
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\partial-1796283406695918000.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\partial-1796284036808209000.sqlite",
+      "bytes": 696463360
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\story-extension\\partial-1796284036808209000.sqlite.lock",
+      "bytes": 1
+    },
+    {
+      "path": "virtual-solar-farm\\backend\\var\\source-benchmark.sqlite",
+      "bytes": 44285952
+    }
+  ],
+  "total_bytes_removed": 22247477256.0
+}

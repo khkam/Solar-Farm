@@ -1,0 +1,38 @@
+{
+  "vsf_data.db": {
+    "ok": true,
+    "hashes": {
+      "acd_5min": "37c1429399797e3c6a2bab9cd80d6d5c7180062d5770b30ba60a2fc89e8d5597",
+      "alarms": "e90ea42f4bae82d9f8413a2c59b8b0015b3f9d328ab1ce7764d7b3c0e80ae044",
+      "assets": "f47ee940698aa06719bdfb8de95ebfef3bc23f0a3549236502eb2c4b39ba037e",
+      "clock": "19624392b5426570f3376ad76534132136275d8377672f40d3276e3893d8f813",
+      "device_baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "emi_5min": "df203db29c7e847b9bd127fced41d75647c686e87ab34d668c829455e08f4c60",
+      "ess_5min": "4e5151be6c787e120a9f4e2f863e53c7cd796da3a52ebbc6e3a25c63f648125a",
+      "field_assets": "889a8e9e29ad7c7c8aa53cb525fe918be69f87f7fec6e86db882c88abbf37976",
+      "hist_approvals": "424a51e7a628999299dd6219dc50e79d98fd57933661608ee094f7a33164136c",
+      "hist_incidents": "4cd24873bce41b6736da84605ebc874f96ab96179d868e79e95dd07e53021866",
+      "hist_tasks": "2c562b4af2d3f2a21cad12cb95d0dd85f960d8ac394527fee065e8cbfbcda9ce",
+      "hist_tickets": "85adf16cab55700be1d766c44398086a76813e700a16e3cb4874f6c53d99675f",
+      "inverter_5min": "bc919553d36fe616909b2453e8c4a5bc2fa8e97509d629ee97cff6a9fb7c54b3",
+      "meta": "cd0248c52ade11d13ac4a76425da9da56533e1c7e1408aac986c4c578ee8f3bc",
+      "meter_5min": "0b864b401e52d3cd4a10512e86ce4d12342059b2657404aeae77cddc09cabc54",
+      "optimizer_5min": "a24f2e43c82539d451f96b85f17cd8e92e3eb28f56792eaeb7936112df30848a",
+      "vendors": "ff5b8a049d53a2240f329cf2f9fb704c14d9c3fadf3ad557ec81d173b052bcdc",
+      "weather_forecast": "df0d7b6266ddae6451e56994c96ed032e8cdaa8de0d56136f1c80068e307715d",
+      "weather_obs": "d000f42ced245f127453d2e20e77b71ce3aa5d3a9c54c3e5999130975ff9e5bd"
+    },
+    "differences": []
+  },
+  "vsf_truth.db": {
+    "ok": true,
+    "hashes": {
+      "active_branch": "0775689cecef8bd3004960a5cf39977d28fe25326d28dd39edca9e6950afe0c8",
+      "branches": "5e4b6555aa7e0d75b600247f7c83b589f91cbcb8d98d380a9aa2d39fb5f89eca",
+      "clock": "1dbedee8d6bbfc236e1af33d67dec4320092896da4a62bf03179079eccb293f5",
+      "faults": "74f76d6fe42e47ffa04f12d68ebf0f7965e6641a4829e7e04b9bc592d26e9d56",
+      "interventions": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "differences": []
+  }
+}

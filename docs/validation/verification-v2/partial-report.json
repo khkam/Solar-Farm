@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "branch": "partial",
+  "ratios": {
+    "INV-09.PV07": 1.0,
+    "INV-09.PV08": 0.79,
+    "INV-09.PV09": 1.0,
+    "INV-09.PV10": 1.0,
+    "INV-09.PV11": 0.8,
+    "INV-09.PV12": 1.01
+  },
+  "approval": {
+    "approval_id": "APR-0002",
+    "subject": {
+      "kind": "task",
+      "id": "T-0003"
+    },
+    "requested_by": "ops",
+    "approver_role": "mgr",
+    "summary": "task T-0003 requests approval.",
+    "cost": 300,
+    "benefit": {
+      "cost": 300,
+      "loss_per_day": 12.734963334441519,
+      "payback_days": 23.55719385454801,
+      "projection_method": "current_deficit_historical_weather",
+      "current_evidence_end": "2026-12-05T10:30:00+08:00",
+      "horizon_days": 30,
+      "projected_30d_benefit": 382.04890003324556,
+      "evidence_start": "2026-12-04T00:00:00+08:00",
+      "evidence_end": "2026-12-04T23:59:59+08:00",
+      "observed_points": {
+        "INV-09.PV07": 102,
+        "INV-09.PV08": 102,
+        "INV-09.PV09": 102,
+        "INV-09.PV10": 102,
+        "INV-09.PV11": 102,
+        "INV-09.PV12": 102
+      },
+      "assumptions": [
+        "Project the latest six consecutive comparable baseline deficits over prior-day healthy comparable energy when available; otherwise repeat prior-day loss for 30 days.",
+        "Historical observed irradiance is the weather proxy; no future observations are used.",
+        "Assume full removal of the measured recoverable loss and unchanged tariff.",
+        "At least 120 minutes of comparable evidence per target is required."
+      ]
+    },
+    "status": "pending",
+    "decision": null,
+    "policy": {
+      "manager_limit": 300,
+      "minimum_benefit": 300,
+      "horizon_days": 30,
+      "manager_eligible": true
+    },
+    "created_at": "2026-12-05T10:31:00+08:00",
+    "incident_id": "INC-0001"
+  },
+  "elapsed_seconds": 69.0,
+  "database": "var\\verification-v2\\partial-1796243956158845100.sqlite",
+  "scope": "Deterministic tool integration; no paid model or external agent state."
+}

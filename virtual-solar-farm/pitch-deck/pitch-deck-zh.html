@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Solar Farm 路演</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 发布会式路演，炫、快、一页一个冲击点
+   IDEA: 控制中心大屏 —— 电站在夜里发光，数据在流动
+   PICTURE: 发光光伏阵列、损失曲线、沟通乒乓、agent 脉冲链、演习记分板、增长飞轮
+   COLOUR and TYPE: 近黑底 + 电光青 + 太阳金，告警红；Noto Sans SC 900 + Space Grotesk 数字
+   LAYOUT: 叠放的全屏幻灯片，进场动画，键盘/点击/滑动翻页 */
+:root{color-scheme:dark;--bg:#05070d;--ink:#eef3ff;--mute:#8d9ab8;--cy:#38e1ff;--bl:#3d7bff;--sun:#ffc23d;--red:#ff4d5e;--ok:#3dffa8;--card:rgba(255,255,255,.045);--line:rgba(140,170,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font:17px/1.55 "Noto Sans SC",system-ui,sans-serif}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 75% 20%,rgba(61,123,255,.22),transparent 70%),radial-gradient(30% 30% at 15% 85%,rgba(56,225,255,.12),transparent 70%)}
+.deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;padding:clamp(28px,5vw,72px) clamp(20px,6vw,96px) 92px;display:grid;align-content:center;gap:clamp(16px,2.6vw,32px);opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility .6s;overflow-y:auto}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.on .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .rise.d1{animation-delay:.12s}.slide.on .rise.d2{animation-delay:.24s}.slide.on .rise.d3{animation-delay:.36s}.slide.on .rise.d4{animation-delay:.48s}.slide.on .rise.d5{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+h1,h2{margin:0;line-height:1.08;text-wrap:balance;font-weight:900}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,54px)}
+.g{background:linear-gradient(100deg,#fff 10%,var(--cy) 55%,var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gs{background:linear-gradient(100deg,var(--sun),#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-family:"Space Grotesk",sans-serif;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--cy);font-weight:500;border:1px solid rgba(56,225,255,.35);border-radius:30px;padding:5px 14px;width:max-content;background:rgba(56,225,255,.06)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.tag.red{color:var(--red);border-color:rgba(255,77,94,.4);background:rgba(255,77,94,.07)}.tag.red::before{background:var(--red);box-shadow:0 0 10px var(--red)}
+.lead{font-size:clamp(18px,1.7vw,23px);color:#c9d3ee;max-width:38em;margin:0}
+.mute{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.8vw,24px);backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 40%)}
+svg{display:block;width:100%;height:auto}
+.ico{width:40px;height:40px;stroke:var(--cy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(56,225,255,.5))}
+.ico.r{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(255,77,94,.5))}
+/* cover */
+.sweep{animation:sweep 4s linear infinite}
+@keyframes sweep{from{transform:translateX(-420px)}to{transform:translateX(520px)}}
+.blink{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.hover{animation:hov 3s ease-in-out infinite}
+@keyframes hov{50%{transform:translate(318px,142px)}}
+/* pain 1 */
+.slide.on .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.on .gap{animation:gapin 1s 1.6s both,pulse 2s 2.6s ease-in-out infinite}
+@keyframes gapin{from{opacity:0}to{opacity:1}}
+@keyframes pulse{50%{opacity:.45}}
+/* pains grid */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pains .card{display:grid;gap:12px;align-content:start}
+.pains b{font-size:clamp(19px,1.7vw,23px);line-height:1.3}
+.pains p{margin:0;font-size:15px;color:var(--mute)}
+.pv{height:120px;position:relative}
+.pv svg{height:120px}
+.pidx{font-family:"Space Grotesk";color:var(--red);font-size:14px;font-weight:700}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pillar{display:grid;gap:10px;align-content:start;min-height:220px}
+.pillar b{font-size:clamp(24px,2.4vw,32px)}
+.pillar p{margin:0;color:var(--mute);font-size:15px}
+.pillar .ico{width:48px;height:48px}
+.pillar:hover{border-color:rgba(56,225,255,.5);box-shadow:0 0 40px -10px rgba(56,225,255,.5)}
+/* chain */
+.chainfig{position:relative}
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;z-index:1}
+.node{text-align:center;display:grid;gap:8px;justify-items:center}
+.orb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:20px;border:2px solid;background:rgba(5,7,13,.8)}
+.o1{border-color:var(--bl);box-shadow:0 0 24px rgba(61,123,255,.6);color:#9cc0ff}
+.o2{border-color:var(--ok);box-shadow:0 0 24px rgba(61,255,168,.45);color:var(--ok)}
+.o3{border-color:#c07bff;box-shadow:0 0 24px rgba(192,123,255,.5);color:#d9b4ff}
+.node b{font-size:clamp(16px,1.5vw,19px)}
+.node span{font-size:13px;color:var(--mute);line-height:1.4}
+.slide.on .node{animation:lit .5s both}
+.slide.on .node:nth-child(1){animation-delay:.3s}.slide.on .node:nth-child(2){animation-delay:.9s}.slide.on .node:nth-child(3){animation-delay:1.5s}.slide.on .node:nth-child(4){animation-delay:2.1s}.slide.on .node:nth-child(5){animation-delay:2.7s}
+@keyframes lit{from{opacity:.15;transform:scale(.8)}to{opacity:1;transform:none}}
+.wire{position:absolute;left:10%;right:10%;top:32px;height:2px;background:linear-gradient(90deg,var(--bl),var(--ok),#c07bff,var(--bl));opacity:.5}
+.wire i{position:absolute;top:-4px;width:60px;height:10px;border-radius:10px;background:radial-gradient(closest-side,#fff,var(--cy),transparent);animation:run 2.4s linear infinite}
+@keyframes run{from{left:-5%}to{left:100%}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.l1::before{background:var(--bl)}.l2::before{background:var(--ok)}.l3::before{background:#c07bff}
+/* personas */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.phone{border-radius:24px;padding:16px 16px 18px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.phone .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.phone .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#05070d}
+.phone .big{font-family:"Space Grotesk";font-weight:700;font-size:clamp(26px,2.6vw,36px);line-height:1;white-space:nowrap}
+.phone .lbl{font-size:13px;color:var(--mute)}
+.phone .mini{height:46px}
+.phone ul{margin:0;padding:0;list-style:none;font-size:13px;color:#c9d3ee;display:grid;gap:4px}
+.phone li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cy);margin-right:8px;vertical-align:2px}
+.slide.on .phone{animation:rise .7s both}
+.slide.on .phone:nth-child(2){animation-delay:.12s}.slide.on .phone:nth-child(3){animation-delay:.24s}.slide.on .phone:nth-child(4){animation-delay:.36s}
+.evt{display:flex;align-items:center;gap:12px;font-size:15px;color:#c9d3ee}
+.evt i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);flex:none}
+/* board */
+.board{background:linear-gradient(160deg,#0b1530,#070b17);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,28px);box-shadow:0 0 80px -20px rgba(61,123,255,.45)}
+.board h3{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-family:"Space Grotesk";font-size:clamp(20px,2.2vw,30px);font-weight:700;white-space:nowrap}
+.kpis div>span{font-size:12px;color:var(--mute)}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.bar{height:10px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--cy));border-radius:6px;transition:width 1.2s cubic-bezier(.2,.7,.2,1),background .4s}
+.row em{font-style:normal;text-align:right;font-family:"Space Grotesk";font-weight:700}
+.row.fail{color:var(--red)}
+.row.fixed{color:var(--ok)}.row.fixed .bar i{background:linear-gradient(90deg,#1fbf7a,var(--ok))}
+.codex{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(61,255,168,.07);border:1px solid rgba(61,255,168,.3);font-size:14px;color:var(--ok);opacity:0;transform:translateY(8px);transition:.5s}
+.codex.show{opacity:1;transform:none}
+.codex code{font-family:"Space Grotesk";color:#eafff4}
+.steps{display:grid;gap:10px;counter-reset:k}
+.steps div{display:flex;gap:14px;align-items:center;font-size:clamp(16px,1.5vw,19px)}
+.steps div::before{counter-increment:k;content:counter(k);font-family:"Space Grotesk";font-weight:700;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(56,225,255,.5);color:var(--cy)}
+/* cost */
+.cost{display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;align-items:center}
+.cr .was,.cr .now{border-radius:14px;padding:14px 18px;font-size:clamp(15px,1.4vw,18px)}
+.cr .was{background:rgba(255,77,94,.07);border:1px solid rgba(255,77,94,.25);color:#ffc2c8}
+.cr .now{background:rgba(61,255,168,.06);border:1px solid rgba(61,255,168,.28);color:#c8ffe6}
+.cr .was small,.cr .now small{display:block;font-size:12px;opacity:.7;margin-bottom:2px}
+.cr .arr{text-align:center;color:var(--cy);font-size:22px;text-shadow:0 0 10px var(--cy)}
+.slide.on .cr{animation:rise .7s both}
+.slide.on .cr:nth-child(2){animation-delay:.15s}.slide.on .cr:nth-child(3){animation-delay:.3s}.slide.on .cr:nth-child(4){animation-delay:.45s}
+/* business */
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tier{display:grid;gap:8px;align-content:start}
+.tier .t{font-size:13px;color:var(--mute)}
+.tier b{font-size:clamp(20px,2vw,26px);line-height:1.25}
+.tier p{margin:0;font-size:14px;color:#c9d3ee}
+.tier.hi{border-color:rgba(255,194,61,.55);box-shadow:0 0 60px -18px rgba(255,194,61,.6)}
+.gate{display:inline-block;font-size:12px;font-weight:700;background:var(--sun);color:#2a1d00;border-radius:20px;padding:3px 10px;width:max-content}
+.fly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.spin{animation:spin 18s linear infinite;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.why{display:grid;gap:12px}
+.why .card{display:flex;gap:14px;align-items:flex-start}
+.why b{display:block;font-size:17px}
+.why span{font-size:14px;color:var(--mute)}
+/* close */
+.close{justify-items:center;text-align:center}
+.close h1{max-width:12em}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,32px)}
+.prog{position:fixed;left:0;top:0;height:3px;z-index:5;background:linear-gradient(90deg,var(--bl),var(--cy));box-shadow:0 0 12px var(--cy);transition:width .5s}
+.pg{font:500 14px "Space Grotesk";color:var(--mute)}
+.btns{display:flex;gap:8px}
+.btns button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:17px;cursor:pointer}
+.btns button:hover{border-color:var(--cy);box-shadow:0 0 16px rgba(56,225,255,.4)}
+.btns button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ttl{font-size:13px;color:var(--mute)}
+@media(max-width:900px){
+ .two,.fly{grid-template-columns:minmax(0,1fr)}
+ .pains,.tiers{grid-template-columns:minmax(0,1fr)}
+ .pillars,.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nodes{grid-template-columns:minmax(0,1fr)}.wire{display:none}
+ .node{grid-template-columns:64px minmax(0,1fr);text-align:left;justify-items:start;align-items:center}
+ .node .orb{grid-row:span 2}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .slide{align-content:start}
+ .cr{grid-template-columns:minmax(0,1fr)}.cr .arr{transform:rotate(90deg)}
+}
+@media(max-width:520px){.pillars,.phones{grid-template-columns:minmax(0,1fr)}.ttl{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide.on .draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<!-- 1 封面 -->
+<section class="slide" aria-label="封面">
+ <div class="two">
+  <div style="display:grid;gap:22px">
+   <span class="tag rise">SEA × Codex Hackathon Malaysia</span>
+   <h1 class="rise d1"><span class="g">Virtual</span><br><span class="g">Solar Farm</span></h1>
+   <p class="lead rise d2">会自己发现问题、自己修、还会自己变聪明的<br>AI 电站运维团队。</p>
+  </div>
+  <div class="rise d3" aria-hidden="true">
+   <svg viewBox="0 0 520 400">
+    <defs>
+     <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#38e1ff" stop-opacity="0"/><stop offset=".5" stop-color="#bff4ff" stop-opacity=".55"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></linearGradient>
+     <radialGradient id="sunG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc23d"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></radialGradient>
+     <clipPath id="roofc"><polygon points="40,260 300,200 500,260 240,330"/></clipPath>
+     <filter id="bl"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <circle cx="450" cy="70" r="80" fill="url(#sunG)"/>
+    <polygon points="40,260 300,200 500,260 240,330" fill="#3d7bff" opacity=".35" filter="url(#bl)"/>
+    <polygon points="40,260 300,200 500,260 240,330" fill="#0c1733" stroke="#2b4a8f"/>
+    <polygon points="40,260 240,330 240,372 40,302" fill="#070d1f"/>
+    <polygon points="240,330 500,260 500,302 240,372" fill="#0a1430"/>
+    <g id="pvg"></g>
+    <g clip-path="url(#roofc)"><rect class="sweep" x="0" y="180" width="160" height="170" fill="url(#sw)" transform="skewX(-25)"/></g>
+    <g class="hover" transform="translate(318 150)">
+     <ellipse cx="0" cy="70" rx="34" ry="10" fill="#38e1ff" opacity=".18"/>
+     <path d="M-12 6 L-30 66 L30 66 L12 6Z" fill="#38e1ff" opacity=".12"/>
+     <rect x="-16" y="-4" width="32" height="9" rx="4" fill="#eef3ff"/>
+     <path d="M-30 -10h22M8 -10h22" stroke="#eef3ff" stroke-width="3" stroke-linecap="round"/>
+     <circle cx="0" cy="1" r="2.5" fill="#ff4d5e" class="blink"/>
+    </g>
+    <g class="blink">
+     <rect x="332" y="300" width="160" height="34" rx="17" fill="#ff4d5e"/>
+     <text x="412" y="322" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#fff">INV-09 PV7–12 偏低</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- 2 痛点一 -->
+<section class="slide" aria-label="痛点一">
+ <span class="tag red rise">痛点 01</span>
+ <div class="two">
+  <div style="display:grid;gap:18px">
+   <h2 class="rise d1">电每天都在漏，<br><span class="gs">但没人看得见。</span></h2>
+   <p class="lead rise d2">积灰、遮挡、老化，每串只少一点点，监控 app 上全是绿灯。日积月累，就是一笔隐性损失。</p>
+   <p class="note rise d3">右图为模拟数据：INV-09 第 7–12 串积灰当天，约 61 kWh 的发电量就这样消失。</p>
+  </div>
+  <div class="card rise d2" aria-label="应发电量与实际发电量曲线，中间的缺口是隐性损失">
+   <svg viewBox="0 0 560 300" id="lossfig"></svg>
+  </div>
+ </div>
+</section>
+
+<!-- 3 痛点二三四 -->
+<section class="slide" aria-label="痛点二到四">
+ <span class="tag red rise">痛点 02 – 04</span>
+ <h2 class="rise d1">出了问题，<span class="gs">又慢、又贵、又容易搞错。</span></h2>
+ <div class="pains">
+  <div class="card rise d2">
+   <span class="pidx">02 · 沟通成本</span>
+   <div class="pv"><svg viewBox="0 0 300 120">
+    <g font-family="Noto Sans SC" font-size="13" text-anchor="middle" fill="#c9d3ee">
+     <circle cx="40" cy="60" r="26" fill="none" stroke="#8d9ab8"/><text x="40" y="65">业主</text>
+     <circle cx="150" cy="60" r="26" fill="none" stroke="#8d9ab8"/><text x="150" y="65">运营商</text>
+     <circle cx="260" cy="60" r="26" fill="none" stroke="#8d9ab8"/><text x="260" y="65">设备商</text>
+    </g>
+    <path d="M68 52 H122 M178 52 H232" stroke="#ff4d5e" stroke-dasharray="3 5"/>
+    <path d="M122 68 H68 M232 68 H178" stroke="#ff4d5e" stroke-dasharray="3 5" opacity=".6"/>
+    <circle r="4" fill="#ff4d5e"><animateMotion dur="2.2s" repeatCount="indefinite" path="M68 52 H232 V68 H68 Z"/></circle>
+    <circle r="4" fill="#ffc23d"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M68 52 H232 V68 H68 Z"/></circle>
+    <text x="150" y="112" text-anchor="middle" font-family="Noto Sans SC" font-size="12" fill="#8d9ab8">邮件、电话、截图，来来回回</text>
+   </svg></div>
+   <b>设备坏了，要找运营商、设备商一层层查</b>
+   <p>中间的沟通一来一回就是好几天，电站一直在掉电。</p>
+  </div>
+  <div class="card rise d3">
+   <span class="pidx">03 · 人力</span>
+   <div class="pv"><svg viewBox="0 0 300 120" id="ppl"></svg></div>
+   <b>好几个人，只为了盯着电站</b>
+   <p>看告警、跑现场、写报告。站点越多，人就得越多。</p>
+  </div>
+  <div class="card rise d4">
+   <span class="pidx">04 · 误判</span>
+   <div class="pv"><svg viewBox="0 0 300 120">
+    <g font-family="Noto Sans SC" font-size="13" fill="#c9d3ee" text-anchor="middle">
+     <rect x="8" y="34" width="72" height="44" rx="10" fill="rgba(255,255,255,.05)" stroke="#8d9ab8"/><text x="44" y="61">发电偏低</text>
+     <rect x="114" y="34" width="72" height="44" rx="10" fill="rgba(255,77,94,.1)" stroke="#ff4d5e"/><text x="150" y="55">"应该是脏"</text><text x="150" y="71" font-size="11" fill="#ff8a95">派人清洗</text>
+     <rect x="220" y="34" width="72" height="44" rx="10" fill="rgba(255,77,94,.1)" stroke="#ff4d5e"/><text x="256" y="55">其实是</text><text x="256" y="71" font-size="11" fill="#ff8a95">二极管坏了</text>
+    </g>
+    <path d="M82 56h28M188 56h28" stroke="#8d9ab8" stroke-width="1.5" marker-end="url(#a1)"/>
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d9ab8"/></marker></defs>
+    <text x="150" y="108" text-anchor="middle" font-family="Space Grotesk" font-size="14" fill="#ff4d5e" class="blink">RM 白花 · 问题还在</text>
+   </svg></div>
+   <b>分不清是脏了，还是别的问题</b>
+   <p>先派人清洗再说，结果钱花了，发电还是没回来。</p>
+  </div>
+ </div>
+</section>
+
+<!-- 4 方案总览 -->
+<section class="slide" aria-label="方案">
+ <span class="tag rise">方案</span>
+ <h2 class="rise d1">一座电站的数字孪生，<br><span class="g">由三个 AI agent 全天候管理。</span></h2>
+ <div class="pillars">
+  <div class="card pillar rise d2">
+   <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 6v8M24 34v8M6 24h8M34 24h8"/><circle cx="24" cy="24" r="5"/></svg>
+   <b>全自动</b><p>发现、诊断、派单、验收，一条龙不用人盯</p>
+  </div>
+  <div class="card pillar rise d3">
+   <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="10" width="15" height="28" rx="3"/><rect x="27" y="10" width="15" height="28" rx="3"/><path d="M10 18h7M10 24h5M31 30h7M31 24h5"/></svg>
+   <b>千人千面</b><p>老板、经理、技术员，各看各关心的那一面</p>
+  </div>
+  <div class="card pillar rise d4">
+   <svg class="ico" viewBox="0 0 48 48"><path d="M38 20a15 15 0 1 0 1 9"/><path d="M39 10v10H29"/><path d="M19 24l4 4 7-8"/></svg>
+   <b>自我进化</b><p>考砸的地方，用 Codex 自己写规则补上</p>
+  </div>
+  <div class="card pillar rise d5">
+   <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M29 17c-1.5-2-8-3-9 1s9 4 8.5 8.5S20 32 18 29M24 12v4M24 32v4"/></svg>
+   <b>省钱</b><p>少漏电、少跑腿、少派错单</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 全自动 -->
+<section class="slide" aria-label="全自动">
+ <span class="tag rise">全自动</span>
+ <h2 class="rise d1">从发现到修好，<span class="g">全程没人插手。</span></h2>
+ <div class="chainfig rise d2">
+  <div class="wire"><i></i></div>
+  <div class="nodes">
+   <div class="node"><div class="orb o1">W</div><b>发现异常</b><span>INV-09 第 7–12 串<br>连续低于基线</span></div>
+   <div class="node"><div class="orb o2">R</div><b>派无人机巡检</b><span>回传画面：<br>表面积灰</span></div>
+   <div class="node"><div class="orb o2">R</div><b>判断要不要洗</b><span>清洗 RM 50<br>vs 每天的发电损失</span></div>
+   <div class="node"><div class="orb o3">A</div><b>批准派单</b><span>清洗机器人<br>出发</span></div>
+   <div class="node"><div class="orb o1">W</div><b>验收</b><span>发电恢复到<br>同侪水平</span></div>
+  </div>
+ </div>
+ <div class="legend rise d3"><span class="l1">Wei Jie · 平台工程师</span><span class="l2">Ravi · 现场运维</span><span class="l3">Aisyah · 电站经理</span></div>
+ <p class="lead rise d4">告警一响，对应的 agent 自动醒来。先看清楚是什么问题，再决定派谁，<span class="mute">痛点 02 和 04 一起解决。</span></p>
+</section>
+
+<!-- 6 千人千面 -->
+<section class="slide" aria-label="千人千面">
+ <span class="tag rise">千人千面</span>
+ <h2 class="rise d1">同一个故障，<span class="g">每个人看到不同的答案。</span></h2>
+ <div class="evt rise d2"><i></i>事件：INV-09 第 7–12 串积灰 → 已清洗、已验收</div>
+ <div class="phones">
+  <div class="phone"><div class="who"><span class="dot" style="background:var(--sun)">老</span>老板</div><div class="lbl">每天挽回</div><div class="big gs">≈ RM 25</div><svg class="mini" viewBox="0 0 200 46"><path d="M0 40 L40 34 L80 36 L120 22 L160 14 L200 6" fill="none" stroke="#ffc23d" stroke-width="2"/></svg><ul><li>清洗花费 RM 50</li><li>两天就回本</li></ul></div>
+  <div class="phone"><div class="who"><span class="dot" style="background:var(--cy)">设</span>设施经理</div><div class="lbl">工单状态</div><div class="big" style="color:var(--cy)">已完成</div><svg class="mini" viewBox="0 0 200 46"><g fill="#38e1ff"><rect x="0" y="18" width="44" height="10" rx="5"/><rect x="52" y="18" width="44" height="10" rx="5"/><rect x="104" y="18" width="44" height="10" rx="5"/><rect x="156" y="18" width="44" height="10" rx="5"/></g></svg><ul><li>无人机 10:42 到场</li><li>机器人 11:05 清洗完毕</li></ul></div>
+  <div class="phone"><div class="who"><span class="dot" style="background:var(--ok)">可</span>可持续负责人</div><div class="lbl">挽回的绿电</div><div class="big" style="color:var(--ok)">61 kWh/天</div><svg class="mini" viewBox="0 0 200 46"><g fill="#3dffa8" opacity=".8"><rect x="0" y="26" width="20" height="20"/><rect x="30" y="20" width="20" height="26"/><rect x="60" y="22" width="20" height="24"/><rect x="90" y="12" width="20" height="34"/><rect x="120" y="8" width="20" height="38"/><rect x="150" y="6" width="20" height="40"/></g></svg><ul><li>碳排报表自动更新</li><li>ESG 披露可直接引用</li></ul></div>
+  <div class="phone"><div class="who"><span class="dot" style="background:#c07bff">装</span>安装商</div><div class="lbl">车队健康度</div><div class="big" style="color:#d9b4ff">298 / 300</div><svg class="mini" viewBox="0 0 200 46"><g id="fleet"></g></svg><ul><li>2 个站点待处理</li><li>AI 演习成绩 A</li></ul></div>
+ </div>
+ <p class="note rise d4">住家、工厂、学校、数据中心，各有一套界面，全部来自同一份数据。卡片上的数字为演示数据。</p>
+</section>
+
+<!-- 7 自我进化 -->
+<section class="slide" aria-label="自我进化">
+ <span class="tag rise">自我进化</span>
+ <div class="two">
+  <div style="display:grid;gap:18px">
+   <h2 class="rise d1">给 AI 做消防演习，<br><span class="g">考砸了就自己补课。</span></h2>
+   <div class="steps rise d2">
+    <div>孪生知道每个故障的真正原因，agent 不知道</div>
+    <div>一口气注入几百个故障，给 agent 打分</div>
+    <div>每周复盘，找出考砸的项目</div>
+    <div>Codex 写新规则，回测后再考一次</div>
+   </div>
+  </div>
+  <div class="board rise d2" id="board">
+   <h3><span>演习记分板 · 加速模拟 1 年</span><span>演示数据</span></h3>
+   <div class="kpis">
+    <div><b class="cnt" data-to="412">0</b><span>注入故障</span></div>
+    <div><b><span class="cnt" data-to="91">0</span>%</b><span>诊断准确</span></div>
+    <div><b><span class="cnt" data-to="38">0</span> 分</b><span>平均修复</span></div>
+    <div><b>RM <span class="cnt" data-to="150">0</span></b><span>误派单</span></div>
+   </div>
+   <div id="rows"></div>
+   <div class="codex" id="codex">✓ Codex 新规则上线 <code>morning_shading_v1</code> · 回测 7 天无误报</div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 省钱 -->
+<section class="slide" aria-label="省钱">
+ <span class="tag rise">省钱</span>
+ <h2 class="rise d1">四个痛点，<span class="gs">四笔省下来的钱。</span></h2>
+ <div class="cost">
+  <div class="cr"><div class="was"><small>以前 · 隐性损失</small>小损失没人发现，一漏就是几个月</div><div class="arr">→</div><div class="now"><small>现在</small>每串每 5 分钟和同侪、基线比，当天就抓到</div></div>
+  <div class="cr"><div class="was"><small>以前 · 沟通成本</small>业主、运营商、设备商来回几天</div><div class="arr">→</div><div class="now"><small>现在</small>agent 之间直接交接，证据、工单一次带齐</div></div>
+  <div class="cr"><div class="was"><small>以前 · 人力</small>好几个人只为了看着电站</div><div class="arr">→</div><div class="now"><small>现在</small>一个人管几百个站点，只批准关键决定</div></div>
+  <div class="cr"><div class="was"><small>以前 · 误判</small>先派人去洗，钱花了问题还在</div><div class="arr">→</div><div class="now"><small>现在</small>无人机先看，确认是脏才派清洗</div></div>
+ </div>
+</section>
+
+<!-- 9 商业模式 -->
+<section class="slide" aria-label="商业模式">
+ <span class="tag rise">商业模式</span>
+ <h2 class="rise d1">卖给安装商，<span class="g">按装机容量收月费。</span></h2>
+ <div class="tiers">
+  <div class="card tier rise d2"><span class="t">白牌平台</span><b>安装商自己的品牌</b><p>Logo、域名、App 都是安装商的，客户只认得他</p></div>
+  <div class="card tier rise d3"><span class="t">监控档 · 每 kWp 月费</span><b>AI 给建议</b><p>发现、诊断、出报告，人来拍板</p></div>
+  <div class="card tier hi rise d4"><span class="t">自动档 · 更高月费</span><b>AI 直接动手</b><p>自动派无人机、清洗、验收</p><span class="gate">通过演习才能解锁</span></div>
+  <div class="card tier rise d5"><span class="t">调度抽成</span><b>每次派单</b><p>无人机、清洗机器人等合作方，按次抽成</p></div>
+ </div>
+ <p class="lead rise d5">信任就是升级路径：<span class="mute">AI 演习成绩越好，业主越敢放权，安装商就越愿意升级到自动档。</span></p>
+</section>
+
+<!-- 10 增长 -->
+<section class="slide" aria-label="增长飞轮">
+ <span class="tag rise">为什么会越做越大</span>
+ <div class="fly">
+  <div class="rise d1" aria-label="增长飞轮：更多站点、更多教训、更聪明的 agent、更多安装商">
+   <svg viewBox="0 0 400 400">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38e1ff"/></marker></defs>
+    <g class="spin"><circle cx="200" cy="200" r="140" fill="none" stroke="#38e1ff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 10"/></g>
+    <g fill="none" stroke="#38e1ff" stroke-width="2.2" marker-end="url(#a2)">
+     <path d="M250 70 A140 140 0 0 1 330 150"/><path d="M330 250 A140 140 0 0 1 250 330"/><path d="M150 330 A140 140 0 0 1 70 250"/><path d="M70 150 A140 140 0 0 1 150 70"/>
+    </g>
+    <g font-family="Noto Sans SC" font-size="15" text-anchor="middle" fill="#eef3ff">
+     <rect x="135" y="38" width="130" height="44" rx="22" fill="#0b1530" stroke="#3d7bff"/><text x="200" y="66">更多站点</text>
+     <rect x="290" y="178" width="110" height="44" rx="22" fill="#0b1530" stroke="#3d7bff"/><text x="345" y="206">更多教训</text>
+     <rect x="120" y="318" width="160" height="44" rx="22" fill="#0b1530" stroke="#3d7bff"/><text x="200" y="346">agent 更聪明</text>
+     <rect x="0" y="178" width="120" height="44" rx="22" fill="#0b1530" stroke="#3d7bff"/><text x="60" y="206">更多安装商</text>
+    </g>
+    <circle cx="200" cy="200" r="58" fill="rgba(56,225,255,.08)" stroke="#38e1ff" stroke-opacity=".5"/>
+    <text x="200" y="196" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#38e1ff">一个站点学到的</text>
+    <text x="200" y="218" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#38e1ff">所有站点都会</text>
+   </svg>
+  </div>
+  <div class="why">
+   <h2 class="rise d1" style="font-size:clamp(26px,3vw,40px)">时机刚好</h2>
+   <div class="card rise d2"><svg class="ico" viewBox="0 0 48 48"><path d="M8 40V22M20 40V14M32 40V20M44 40V8"/></svg><div><b>屋顶光伏装得越来越快</b><span>马来西亚 2025 年底累计已接近 6 GW，大部分是住家、工厂、学校</span></div></div>
+   <div class="card rise d3"><svg class="ico" viewBox="0 0 48 48"><path d="M10 24h28M30 16l8 8-8 8"/><circle cx="10" cy="24" r="3"/></svg><div><b>Solar ATAP 下，自用比卖电值钱</b><span>2026 年起，工商业卖回电网的电价低于买电价，每一度漏掉的电都更痛</span></div></div>
+   <div class="card rise d4"><svg class="ico" viewBox="0 0 48 48"><circle cx="18" cy="18" r="7"/><circle cx="34" cy="22" r="5"/><path d="M6 40c2-8 22-8 24 0M28 40c1-5 12-5 14 0"/></svg><div><b>安装商要的是规模，不是更多人</b><span>一个人能管的站点数，决定了他能做多大</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 结尾 -->
+<section class="slide close" aria-label="结尾">
+ <span class="tag rise">Virtual Solar Farm</span>
+ <h1 class="rise d1"><span class="g">让每一块板</span><br>都有人管。</h1>
+ <p class="lead rise d2">一支会自己补课的 AI 团队，<br>外加一张证明它们配拿钥匙的成绩单。</p>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="翻页">
+ <span class="pg" id="pg">01 / 11</span>
+ <span class="ttl" id="ttl"></span>
+ <div class="btns"><button id="fs" aria-label="全屏">⤢</button><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></div>
+</nav>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ /* cover panels */
+ const P=(u,v)=>[40+u*260+v*200,260-u*60+v*70];
+ let cells='';const nu=10,nv=6;
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u0=.06+i*.9/nu,u1=u0+.9/nu-.012,v0=.1+j*.82/nv,v1=v0+.82/nv-.022;
+  const pts=[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)].map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+  const dust=i>=6&&i<=7&&j>=1&&j<=3;
+  cells+=`<polygon points="${pts}" fill="${dust?'#6b5a3a':'#1d4fc4'}" stroke="${dust?'#c9a96a':'#5f9bff'}" stroke-width=".8"/>`}
+ $('pvg').innerHTML=cells;
+
+ /* loss curve */
+ {const W=560,H=300,x0=40,x1=540,y0=260,top=40;
+  const X=t=>x0+(x1-x0)*t,bell=t=>Math.exp(-((t-.5)**2)/.045);
+  const ptsE=[],ptsA=[];for(let k=0;k<=60;k++){const t=k/60,e=bell(t),a=e*(t>.25?.86:1);ptsE.push([X(t),y0-e*(y0-top)]);ptsA.push([X(t),y0-a*(y0-top)])}
+  const d=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  const gap=d(ptsE)+' '+ptsA.slice().reverse().map(q=>'L'+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ')+'Z';
+  const hrs=['06','09','12','15','18'];
+  $('lossfig').innerHTML=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3d7bff" stop-opacity=".35"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></linearGradient></defs>
+  <path d="${d(ptsA)} L${x1} ${y0} L${x0} ${y0}Z" fill="url(#ga)"/>
+  <path class="gap" d="${gap}" fill="#ff4d5e" opacity=".75"/>
+  <path class="draw" d="${d(ptsE)}" fill="none" stroke="#eef3ff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+  <path class="draw" d="${d(ptsA)}" fill="none" stroke="#38e1ff" stroke-width="3"/>
+  <line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#2b3a5c"/>
+  ${hrs.map((h,i)=>`<text x="${X(i/4)}" y="${y0+22}" text-anchor="middle" font-family="Space Grotesk" font-size="13" fill="#8d9ab8">${h}:00</text>`).join('')}
+  <g font-family="Noto Sans SC" font-size="13"><circle cx="58" cy="22" r="5" fill="none" stroke="#eef3ff"/><text x="70" y="27" fill="#c9d3ee">应发</text>
+  <circle cx="120" cy="22" r="5" fill="#38e1ff"/><text x="132" y="27" fill="#c9d3ee">实际</text>
+  <circle cx="182" cy="22" r="5" fill="#ff4d5e"/><text x="194" y="27" fill="#ff8a95">看不见的损失</text></g>`}
+
+ /* people */
+ {let s='';for(let i=0;i<7;i++){const x=24+i*40,c=i<5?'#8d9ab8':'#ff4d5e';s+=`<g opacity="${i<5?1:.9}"><circle cx="${x}" cy="38" r="10" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M${x-16} 82c2-18 30-18 32 0" fill="none" stroke="${c}" stroke-width="1.8"/></g>`}
+  s+='<text x="150" y="112" text-anchor="middle" font-family="Noto Sans SC" font-size="12" fill="#8d9ab8">站点越多，人越多</text>';$('ppl').innerHTML=s}
+
+ /* fleet dots */
+ {let s='';for(let i=0;i<40;i++){const x=4+(i%20)*10,y=12+Math.floor(i/20)*16;s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="${i===13||i===31?'#ff4d5e':'#c07bff'}"/>`}$('fleet').innerHTML=s}
+
+ /* board */
+ const rowsData=[["灰尘积污",96],["逆变器跳闸",100],["组串断路",93],["二极管故障",84],["早晨遮挡",0]];
+ $('rows').innerHTML=rowsData.map(([n,v],i)=>`<div class="row${v===0?' fail':''}" data-v="${v}"><span>${n}</span><span class="bar"><i></i></span><em>0%</em></div>`).join('');
+ let timers=[];
+ const runBoard=()=>{timers.forEach(clearTimeout);timers=[];
+  const rows=[...$('rows').children];$('codex').classList.remove('show');
+  rows.forEach(r=>{r.classList.remove('fixed');r.classList.toggle('fail',r.dataset.v==='0');r.querySelector('i').style.width='0';r.querySelector('em').textContent='0%'});
+  document.querySelectorAll('#board .cnt').forEach(c=>count(c,+c.dataset.to,1200));
+  timers.push(setTimeout(()=>rows.forEach(r=>{r.querySelector('i').style.width=r.dataset.v+'%';count(r.querySelector('em'),+r.dataset.v,1100,'%')}),400));
+  const last=rows[rows.length-1];
+  timers.push(setTimeout(()=>{$('codex').classList.add('show')},3000));
+  timers.push(setTimeout(()=>{last.classList.remove('fail');last.classList.add('fixed');last.querySelector('i').style.width='92%';count(last.querySelector('em'),92,1100,'%')},3700));
+ };
+ function count(el,to,ms,suf=''){const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/ms),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString()+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+ /* navigation */
+ const slides=[...$('deck').children];let cur=-1;
+ const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));cur=i;
+  $('pg').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;
+  $('ttl').textContent=slides[i].getAttribute('aria-label');
+  $('prog').style.width=((i+1)/slides.length*100)+'%';
+  if(slides[i].contains($('board')))runBoard();
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+ };
+ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+ $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+ let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
+ const h=parseInt((location.hash||'').replace('#s',''),10);go(h>0?h-1:0);
+
+ /* background particles */
+ const cv=$('fx'),ctx=cv.getContext('2d');let W,H,ps=[];
+ const rs=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ps=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.35+.08,a:Math.random()*.6+.2}))};
+ rs();addEventListener('resize',rs);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const tick=()=>{ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(61,123,255,.06)';ctx.lineWidth=1;for(let x=0;x<W;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=64){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  for(const p of ps){if(!still){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(56,225,255,${p.a})`;ctx.fill()}
+  if(!still)requestAnimationFrame(tick)};
+ tick();
+}
+</script>
+</body>
+</html>

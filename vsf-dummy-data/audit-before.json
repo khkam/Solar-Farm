@@ -1,0 +1,363 @@
+{
+  "ok": false,
+  "table_rows": {
+    "inverter_5min": 340693,
+    "optimizer_5min": 2465100,
+    "emi_5min": 28512,
+    "meter_5min": 28494,
+    "ess_5min": 28224,
+    "acd_5min": 28224,
+    "weather_obs": 28512,
+    "weather_forecast": 56155
+  },
+  "checks": [
+    {
+      "name": "SQLite integrity",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "inverter_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "inverter_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "inverter_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "inverter_5min complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "optimizer_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "optimizer_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "optimizer_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "emi_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "emi_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "emi_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "emi_5min complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "meter_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "meter_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "meter_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "meter_5min complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "ess_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "ess_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "ess_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "ess_5min complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "acd_5min unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "acd_5min timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "acd_5min branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "acd_5min complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_obs unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_obs timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_obs branch labels",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_obs complete main grid",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_forecast unique logical keys",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather_forecast timestamps and range",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "asset parent references",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "asset vendor references",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "inverter topology count",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "string topology count",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "module topology count",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "optimizer topology count",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "unique non-null serials",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "asset install/warranty ordering",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "physical numeric domains",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "weather domains",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "forecast domains",
+      "passed": false,
+      "failures": 549,
+      "detail": null
+    },
+    {
+      "name": "all hourly forecast issues and full24h horizons",
+      "passed": false,
+      "failures": 24,
+      "detail": null
+    },
+    {
+      "name": "SOC operating bounds",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "main meter cumulative continuity",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "rain meter cumulative continuity",
+      "passed": false,
+      "failures": 1,
+      "detail": null
+    },
+    {
+      "name": "shading meter cumulative continuity",
+      "passed": false,
+      "failures": 1,
+      "detail": null
+    },
+    {
+      "name": "comm meter cumulative continuity",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "optimizer physical conversion",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "hist_tasks incident references",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "hist_tickets incident references",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "hist_approvals incident references",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "history completed ordering",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "historical sources closed",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "history views mask future completion",
+      "passed": false,
+      "failures": 3,
+      "detail": null
+    },
+    {
+      "name": "communications NULL every measurement",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "both drones thermal and rgb",
+      "passed": false,
+      "failures": 1,
+      "detail": null
+    },
+    {
+      "name": "truth integrity",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    },
+    {
+      "name": "no prefabricated interventions",
+      "passed": true,
+      "failures": 0,
+      "detail": null
+    }
+  ]
+}

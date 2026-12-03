@@ -1,0 +1,1968 @@
+[
+  {
+    "type": "function",
+    "name": "get_plant_status",
+    "description": "Use for the current plant power, energy, irradiance and open-incident overview.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_devices",
+    "description": "Use to discover valid device IDs and types before reading telemetry.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Device type filter",
+          "maxLength": 4000,
+          "enum": [
+            "inverter",
+            "emi",
+            "meter",
+            "ess",
+            "optimizer",
+            "power_sensor",
+            "ac_distribution",
+            "logger",
+            null
+          ]
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Readable device state filter",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "type",
+        "state",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_device_realtime",
+    "description": "Use to inspect one device, its operating state and sensor measurements.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Device ID, e.g. INV-09 or EMI-01",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_inverter_strings",
+    "description": "Use to compare all PV strings on an inverter and locate weak strings.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "inverter_id": {
+          "type": "string",
+          "description": "Inverter ID, e.g. INV-09",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "inverter_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "rank_strings",
+    "description": "Use to find the worst-performing strings before a diagnosis.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ranking metric; default baseline_ratio",
+          "maxLength": 4000,
+          "enum": [
+            "baseline_ratio",
+            "peer_ratio",
+            "est_loss_today_kwh",
+            "power_kw",
+            "current_a",
+            null
+          ]
+        },
+        "order": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sort direction; default asc",
+          "maxLength": 4000,
+          "enum": [
+            "asc",
+            "desc",
+            null
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "metric",
+        "order",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_optimizers",
+    "description": "Use to investigate module-level power and temperature on a string with optimizers.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "string_id": {
+          "type": "string",
+          "description": "String ID, e.g. INV-12.PV03",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "string_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "query_history",
+    "description": "Use to compare observed measurements over time; request at most 48 total points.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "description": "Up to 20 resource IDs",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "metrics": {
+          "type": "array",
+          "description": "Numeric platform metric names",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "start_time": {
+          "type": "string",
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": "string",
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "interval": {
+          "type": "string",
+          "description": "Sampling interval",
+          "maxLength": 4000,
+          "enum": [
+            "5m",
+            "15m",
+            "1h",
+            "1d"
+          ]
+        },
+        "agg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Aggregation, default avg",
+          "maxLength": 4000,
+          "enum": [
+            "avg",
+            "min",
+            "max",
+            "last",
+            "sum",
+            null
+          ]
+        },
+        "window": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Daily local time window, e.g. 10:00-15:00",
+          "maxLength": 4000
+        },
+        "comparable_only": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Exclude non-comparable observations"
+        }
+      },
+      "required": [
+        "ids",
+        "metrics",
+        "start_time",
+        "end_time",
+        "interval",
+        "agg",
+        "window",
+        "comparable_only"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_energy_report",
+    "description": "Use for observed hourly, daily, monthly or yearly energy and revenue.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "start_time": {
+          "type": "string",
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": "string",
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "interval": {
+          "type": "string",
+          "description": "Energy period",
+          "maxLength": 4000,
+          "enum": [
+            "1h",
+            "1d",
+            "1mo",
+            "1y"
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "start_time",
+        "end_time",
+        "interval",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "estimate_loss",
+    "description": "Use to quantify yield and monetary loss before proposing maintenance.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "targets": {
+          "type": "array",
+          "description": "Resource IDs to assess",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "start_time": {
+          "type": "string",
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": "string",
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Loss estimation method",
+          "maxLength": 4000,
+          "enum": [
+            "peer_median",
+            "baseline",
+            null
+          ]
+        }
+      },
+      "required": [
+        "targets",
+        "start_time",
+        "end_time",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_alarms",
+    "description": "Use to inspect device-reported alarms; soiling may have no alarm.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Alarm state",
+          "maxLength": 4000,
+          "enum": [
+            "active",
+            "cleared",
+            null
+          ]
+        },
+        "severity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Alarm severity",
+          "maxLength": 4000,
+          "enum": [
+            "critical",
+            "major",
+            "minor",
+            "warning",
+            null
+          ]
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Device ID, e.g. INV-09 or EMI-01",
+          "maxLength": 4000
+        },
+        "start_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "status",
+        "severity",
+        "device_id",
+        "start_time",
+        "end_time",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_anomalies",
+    "description": "Use to inspect platform rule detections and their linked incidents.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Anomaly state",
+          "maxLength": 4000,
+          "enum": [
+            "open",
+            "closed",
+            null
+          ]
+        },
+        "start_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "status",
+        "start_time",
+        "end_time",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_weather_forecast",
+    "description": "Use before field work to assess rain and flight conditions; unknown values are null.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "hours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Forecast horizon; default 6",
+          "minimum": 1,
+          "maximum": 48
+        }
+      },
+      "required": [
+        "plant_id",
+        "hours"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_assets",
+    "description": "Use to select an available drone or cleaning robot with adequate battery.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Asset type",
+          "maxLength": 4000,
+          "enum": [
+            "drone",
+            "cleaning_robot",
+            "crew",
+            null
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "type",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_incident",
+    "description": "Use to read incident evidence, hypotheses, linked work and decision timeline.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "incident_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "update_incident",
+    "description": "Use to record diagnosis, ownership, outcome and status after reviewing evidence.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Incident state",
+          "maxLength": 4000,
+          "enum": [
+            "open",
+            "investigating",
+            "awaiting_field",
+            "awaiting_approval",
+            "in_progress",
+            "resolved",
+            "closed",
+            null
+          ]
+        },
+        "assignee": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Responsible AI role",
+          "maxLength": 4000,
+          "enum": [
+            "pe",
+            "ops",
+            "mgr",
+            null
+          ]
+        },
+        "hypotheses": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Evidence-based candidate causes",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cause": {
+                "type": "string",
+                "description": "Candidate cause",
+                "maxLength": 4000
+              },
+              "confidence": {
+                "type": "number",
+                "description": "Confidence",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "cause",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "root_cause": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "cause": {
+              "type": "string",
+              "description": "Confirmed cause",
+              "maxLength": 4000
+            },
+            "evidence": {
+              "type": "array",
+              "description": "Supporting task IDs or evidence references",
+              "items": {
+                "type": "string",
+                "description": "Resource ID, e.g. INV-09.PV07",
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 216
+            }
+          },
+          "required": [
+            "cause",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "est_loss_kwh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Estimated lost energy",
+          "minimum": 0
+        },
+        "est_loss_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Estimated monetary loss",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "incident_id",
+        "status",
+        "assignee",
+        "hypotheses",
+        "root_cause",
+        "est_loss_kwh",
+        "est_loss_value"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "log_step",
+    "description": "Use to write a brief evidence or decision summary for the incident timeline.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "kind": {
+          "type": "string",
+          "description": "Visible step kind",
+          "maxLength": 4000,
+          "enum": [
+            "trigger",
+            "thought",
+            "action",
+            "observation",
+            "decision",
+            "result"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "One or two concise sentences describing evidence or a decision, not hidden internal reasoning",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "incident_id",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "handoff",
+    "description": "Use to transfer incident ownership and evidence to another AI role.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "to": {
+          "type": "string",
+          "description": "Receiving role",
+          "maxLength": 4000,
+          "enum": [
+            "pe",
+            "ops",
+            "mgr"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "Handoff purpose",
+          "maxLength": 4000,
+          "enum": [
+            "inspection_request",
+            "cleaning_proposal",
+            "work_order",
+            "report"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise request or outcome",
+          "maxLength": 4000
+        },
+        "payload": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "targets": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "description": "Targets",
+              "items": {
+                "type": "string",
+                "description": "Resource ID, e.g. INV-09.PV07",
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 216
+            },
+            "task_ids": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "description": "Supporting tasks",
+              "items": {
+                "type": "string",
+                "description": "Resource ID, e.g. INV-09.PV07",
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 216
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Additional handoff context",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "targets",
+            "task_ids",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key for this handoff",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "incident_id",
+        "to",
+        "type",
+        "summary",
+        "payload",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "create_task",
+    "description": "Use to request inspection or cleaning. Inspection is autonomous; cleaning waits for manager approval.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Field task kind",
+          "maxLength": 4000,
+          "enum": [
+            "drone_inspection",
+            "robot_cleaning",
+            "crew_visit"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "description": "Strings belonging to one inverter",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "asset_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Specific available asset, e.g. D-02 or R-09; null to allocate",
+          "maxLength": 4000
+        },
+        "incident_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "description": "Evidence and purpose of the task",
+          "maxLength": 4000
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Priority; default medium",
+          "maxLength": 4000,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            null
+          ]
+        },
+        "scheduled_for": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO time with timezone, null for immediate execution",
+          "maxLength": 4000
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable key reused for retries of the same request",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "type",
+        "targets",
+        "asset_id",
+        "incident_id",
+        "reason",
+        "priority",
+        "scheduled_for",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_task",
+    "description": "Use to observe field-task progress and completed inspection/cleaning results.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "description": "Task ID returned by create_task, e.g. T-0001",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "propose_command",
+    "description": "Use to propose approved plant power control; first-version all-plant limits require human approval.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Command type",
+          "maxLength": 4000,
+          "enum": [
+            "inverter_power_limit",
+            "ess_dispatch"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "description": "Control targets; v1 power limits require [plant-a]",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "limit_kw": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "All-plant power limit in kW",
+              "minimum": 0
+            },
+            "limit_ratio": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Fraction of AC rated capacity; use only one limit",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "until": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "ISO expiry including timezone",
+              "maxLength": 4000
+            },
+            "mode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "ESS mode, not supported in v1",
+              "maxLength": 4000,
+              "enum": [
+                "force_charge",
+                "force_discharge",
+                "auto",
+                null
+              ]
+            },
+            "power_kw": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "ESS power, not supported in v1",
+              "minimum": 0
+            },
+            "target_soc": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "ESS target SOC",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "duration_min": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "ESS duration",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "limit_kw",
+            "limit_ratio",
+            "until",
+            "mode",
+            "power_kw",
+            "target_soc",
+            "duration_min"
+          ],
+          "additionalProperties": false
+        },
+        "reason": {
+          "type": "string",
+          "description": "Operational reason",
+          "maxLength": 4000
+        },
+        "incident_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "expected_effect": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "saved_kwh": {
+              "type": "number",
+              "description": "Estimated saved energy",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "saved_kwh"
+          ],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable command retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "type",
+        "targets",
+        "params",
+        "reason",
+        "incident_id",
+        "expected_effect",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_command",
+    "description": "Use to check approval, application and telemetry verification of a proposed command.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "description": "Command ID, e.g. CMD-0001",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "command_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_approvals",
+    "description": "Use to review pending work, evidence, costs and payback before a decision.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Approval state; default pending",
+          "maxLength": 4000,
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "expired",
+            null
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "status",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "decide_approval",
+    "description": "Use to approve or reject authorized work. AI manager cannot approve human-only requests.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "approval_id": {
+          "type": "string",
+          "description": "Approval ID, e.g. APR-0001",
+          "maxLength": 4000
+        },
+        "decision": {
+          "type": "string",
+          "description": "Decision",
+          "maxLength": 4000,
+          "enum": [
+            "approve",
+            "reject"
+          ]
+        },
+        "comment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Decision explanation",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "approval_id",
+        "decision",
+        "comment"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "search_history",
+    "description": "Search visible historical incidents, tasks, tickets and approvals for comparable past cases.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Text filter",
+          "maxLength": 4000
+        },
+        "device_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Device ID, e.g. INV-09 or EMI-01",
+          "maxLength": 4000
+        },
+        "start_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 start including timezone, e.g. 2026-11-29T10:00:00+08:00",
+          "maxLength": 4000
+        },
+        "end_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601 end including timezone; future telemetry is never returned",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "query",
+        "device_id",
+        "start_time",
+        "end_time",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_optimizer_findings",
+    "description": "Read persisted daily optimizer findings; no future reviews are returned.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "day": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "MYT date YYYY-MM-DD; null for latest completed review",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "day",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "rank_optimizers",
+    "description": "Rank currently comparable module power ratios or temperature deltas.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "metric": {
+          "type": "string",
+          "description": "Ranking metric",
+          "maxLength": 4000,
+          "enum": [
+            "peer_ratio",
+            "temp_delta_c"
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "metric",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "create_incident",
+    "description": "Open an investigation from observed evidence when no automatic string incident exists.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Investigation title",
+          "maxLength": 4000
+        },
+        "targets": {
+          "type": "array",
+          "description": "Related strings, devices or observed optimizer IDs",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "assignee": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Responsible role",
+          "maxLength": 4000,
+          "enum": [
+            "pe",
+            "ops",
+            "mgr",
+            null
+          ]
+        },
+        "trigger": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "Trigger type, e.g. manual or daily_review",
+              "maxLength": 4000
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Evidence record or event ID",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "title",
+        "targets",
+        "assignee",
+        "trigger",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "create_vendor_ticket",
+    "description": "Submit a simulated hardware service request with existing evidence. No external message or warranty verdict.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "String or component ID",
+          "maxLength": 4000
+        },
+        "incident_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "symptom": {
+          "type": "string",
+          "description": "Observed symptom",
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "description": "Completed task ID, anomaly ID or optimizer:DEVICE@YYYY-MM-DD",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "target",
+        "incident_id",
+        "symptom",
+        "evidence",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_vendor_ticket",
+    "description": "Read a simulated vendor request, published reply and future appointment already announced.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Vendor ticket ID",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "ticket_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "request_isolation",
+    "description": "Request temporary isolation of one string for virtual maintenance; manager approval required.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "One string ID",
+          "maxLength": 4000
+        },
+        "incident_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Incident ID returned by the platform, e.g. INC-0001",
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "description": "Maintenance reason",
+          "maxLength": 4000
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "description": "Planned isolation duration",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "target",
+        "incident_id",
+        "reason",
+        "duration_minutes",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "decide_isolation",
+    "description": "Approve or reject string isolation; only manager or human.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "isolation_id": {
+          "type": "string",
+          "description": "Isolation ID",
+          "maxLength": 4000
+        },
+        "decision": {
+          "type": "string",
+          "description": "Decision",
+          "maxLength": 4000,
+          "enum": [
+            "approve",
+            "reject"
+          ]
+        },
+        "comment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Decision reason",
+          "maxLength": 4000
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "isolation_id",
+        "decision",
+        "comment",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "get_isolation",
+    "description": "Read isolation approval, active interval and module replacement status.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "isolation_id": {
+          "type": "string",
+          "description": "Isolation ID",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "isolation_id"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "complete_module_replacement",
+    "description": "Record virtual replacement within active approved isolation; hardware evidence required, recovery must still be observed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "isolation_id": {
+          "type": "string",
+          "description": "Isolation ID",
+          "maxLength": 4000
+        },
+        "module_id": {
+          "type": "string",
+          "description": "Component ID e.g. INV-12.PV03.M14",
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "array",
+          "description": "Existing hardware evidence references",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "isolation_id",
+        "module_id",
+        "evidence",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "submit_report",
+    "description": "Store an agent-authored report with an explicit observed-data cutoff.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "date": {
+          "type": "string",
+          "description": "MYT report date YYYY-MM-DD",
+          "maxLength": 4000
+        },
+        "content": {
+          "type": "string",
+          "description": "Report Markdown content",
+          "maxLength": 4000
+        },
+        "incident_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Linked incident IDs",
+          "items": {
+            "type": "string",
+            "description": "Resource ID, e.g. INV-09.PV07",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 216
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stable retry key",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "date",
+        "content",
+        "incident_ids",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "list_reports",
+    "description": "Read stored reports visible at the current replay time.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "plant_id": {
+          "type": "string",
+          "description": "Plant ID, e.g. plant-a",
+          "maxLength": 4000
+        },
+        "start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Earliest report date YYYY-MM-DD",
+          "maxLength": 4000
+        },
+        "end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Latest report date YYYY-MM-DD",
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum returned items, default 50",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque next_cursor from a preceding response; null for first page",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "plant_id",
+        "start_date",
+        "end_date",
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  }
+]

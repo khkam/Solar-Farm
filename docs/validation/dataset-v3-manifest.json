@@ -1,0 +1,9 @@
+{
+  "dataset_version": "out-v3",
+  "files": {
+    "vsf_data.db": "58926a8d25857529e25da51d97681366b3c3b78468214de4b16528ea8ecfca23",
+    "vsf_truth.db": "45eacc3e6082b637cacce787e40678ff56c6507217173d36a144f7fa785dcfe8"
+  },
+  "zip_sha256": "23e091dbf4159b284df25b747f533ad204bbe07f058c2f3c86b9a0aec4d9ca74",
+  "zip_bytes": 112013014
+}

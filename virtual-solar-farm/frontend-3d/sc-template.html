@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: the client's own energy console, calm and confident; one building, seen the way each person needs it.
+   IDEA: a cut-away architectural model with two layers (roof PV, work floor) and a console that changes with who is looking.
+   PICTURE: 3D fills the screen; a persona bar on top; the console on the right; the layer switch at the bottom.
+   COLOUR and TYPE: daylight, concrete, black glass; each persona has an accent; Inter + JetBrains Mono for numbers.
+   LAYOUT: scene only; HUD floats; console card on the right. */
+:root{color-scheme:dark;--ink:#eef1f4;--muted:#a3adba;--glass:rgba(14,18,24,.64);--line:rgba(255,255,255,.1);--c:#1aa3c4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2028;color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;touch-action:none}
+#overlay{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #1aa3c4;outline-offset:2px}
+.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+
+.tag{position:absolute;left:0;top:0;will-change:transform}
+.name{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.name:hover{background:rgba(14,18,24,.84)}
+.name[aria-current=true]{border-color:var(--pc,#fff);box-shadow:0 0 0 2px var(--pc,#fff)}
+.name .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.name .nm{font-weight:600;font-size:12.5px}
+.name .rl{font-size:11.5px;color:var(--muted)}
+.site{position:absolute;left:0;top:0;padding:3px 9px;border-radius:6px;background:rgba(14,18,24,.55);color:#dfe4ea;font-size:11px;font-weight:500;white-space:nowrap;transition:opacity .4s}
+.site.warn{background:rgba(60,38,6,.8);border:1px solid #f0a23a;color:#ffd08a;font-weight:600}
+.site.dim{opacity:0}
+
+.hud{position:fixed;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#brand{top:14px;left:14px;padding:9px 14px 9px 10px}
+#brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.02em;color:#fff;flex:none}
+#brand .t{font-weight:700;font-size:15px;line-height:1.2}
+#brand .s{font-size:11.5px;color:var(--muted)}
+#who{top:14px;left:50%;transform:translateX(-50%);padding:5px;gap:4px}
+#who .lb{font-size:12px;color:var(--muted);padding:0 6px 0 8px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,.08)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.chip[aria-pressed=true]{background:rgba(255,255,255,.16);box-shadow:inset 0 -2px 0 var(--pc)}
+#layers{left:50%;bottom:16px;transform:translateX(-50%);padding:5px}
+#layers .lb{font-size:12px;color:var(--muted);padding:0 4px 0 8px}
+.seg{display:flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.06)}
+.ib{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:9px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:13px}
+.ib:hover{background:rgba(255,255,255,.08)}
+.seg [aria-pressed=true]{background:rgba(255,255,255,.16)}
+
+#panel{position:fixed;top:72px;right:14px;bottom:14px;width:min(392px,calc(100% - 28px));display:flex;flex-direction:column;border-radius:18px;background:rgba(14,18,24,.82);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#panel.closed{transform:translateX(calc(100% + 30px))}
+.ph{display:flex;gap:12px;align-items:center;padding:16px 14px 12px 16px;border-top:3px solid var(--pc)}
+#pAv{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;background:var(--pc)}
+.ph h2{margin:0;font-size:17px;line-height:1.25}
+#pRole{margin:1px 0 0;color:var(--muted);font-size:12.5px}
+#pClose{margin-left:auto;flex:none;width:40px;height:40px;border-radius:11px;border:0;background:rgba(255,255,255,.07);cursor:pointer;display:grid;place-items:center}
+#pClose:hover{background:rgba(255,255,255,.14)}
+#pBody{flex:1;overflow-y:auto;padding:2px 16px 16px}
+.greet{margin:0 0 12px;font-size:13.5px;color:#d7dde4}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tile{padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05)}
+.tile .l{font-size:11.5px;color:var(--muted)}
+.tile .v{font-size:20px;font-weight:600;margin-top:2px;white-space:nowrap}
+.tile .v small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}
+.tile .d{font-size:11.5px;margin-top:1px;color:var(--muted)}
+.tile[data-tone=good] .d{color:#6fd39d}.tile[data-tone=warn] .d{color:#ffc266}.tile[data-tone=bad] .d{color:#ff8c7a}
+.tile[data-tone=warn]{border-color:rgba(240,162,58,.45)}
+.box{padding:10px 12px 8px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:12px}
+.box h3{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.box h3 span{display:flex;gap:10px;font-weight:500}
+.box h3 span em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.box h3 span em::before{content:"";width:9px;height:3px;border-radius:2px;background:var(--sc)}
+.box svg{display:block;width:100%;height:auto}
+.box svg .ax{fill:#7f8a97;font:10px "JetBrains Mono",monospace}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.path li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.path li:last-child{border:0}
+.path b{font-weight:600}
+.ok{color:#6fd39d}.wa{color:#ffc266}
+.sec{margin:4px 0 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.feed{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.feed li{padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.04);border-left:3px solid var(--fc,#8a94a3)}
+.feed .who{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.feed .who b{color:var(--fc);font-weight:700}
+.feed p{margin:0;font-size:13px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:38px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;font-size:13px;background:rgba(255,255,255,.1)}
+.btn.pri{background:var(--pc);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.foot{font-size:11px;color:var(--muted);padding:10px 16px 14px;border-top:1px solid var(--line)}
+#openPanel{position:fixed;right:14px;top:72px}
+#toasts{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(480px,calc(100% - 24px))}
+.toast{padding:9px 14px;border-radius:11px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid #3fbf7f;font-size:13px;font-weight:500;transition:opacity .4s,transform .4s;text-align:center}
+.toast.out{opacity:0;transform:translateY(-6px)}
+#nogl{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px}
+@media (max-width:980px){#who .lb{display:none}.chip span{display:none}}
+@media (max-width:760px){
+  #panel{top:auto;left:10px;right:10px;width:auto;height:56vh;bottom:76px}
+  #panel.closed{transform:translateY(calc(100% + 90px))}
+  #brand .s{display:none}
+  #who{top:auto;bottom:70px}
+  .name .rl{display:none}.site{display:none}
+}
+@media (prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="/*ARIA*/"></div>
+<div id="overlay"></div>
+<div id="brand" class="hud">
+  <div class="logo" id="bLogo"></div>
+  <div><div class="t" id="bTitle"></div><div class="s" id="bSub"></div></div>
+</div>
+<div id="who" class="hud" role="group" aria-label="View as"><span class="lb">View as</span><div id="chips" style="display:flex;gap:2px"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<aside id="panel" aria-label="Personal console">
+  <div class="ph">
+    <div id="pAv" aria-hidden="true"></div>
+    <div><h2 id="pName"></h2><p id="pRole"></p></div>
+    <button id="pClose" type="button" aria-label="Hide console"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="pBody"></div>
+  <div class="foot" id="pFoot"></div>
+</aside>
+<button id="openPanel" class="hud ib" type="button" hidden>Open console</button>
+<div id="layers" class="hud" role="toolbar" aria-label="Building layers">
+  <span class="lb">Layer</span>
+  <div class="seg">
+    <button class="ib" type="button" data-layer="roof" aria-pressed="false">Roof · solar</button>
+    <button class="ib" type="button" data-layer="both" aria-pressed="true">Both</button>
+    <button class="ib" type="button" data-layer="floor" aria-pressed="false">/*FLOORLABEL*/</button>
+  </div>
+</div>
+<div id="nogl" hidden>This view needs WebGL. Try a recent Chrome, Edge or Safari.</div>
+<script>/*APP*/</script>
+</body>
+</html>

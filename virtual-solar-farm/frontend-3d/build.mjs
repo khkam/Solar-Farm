@@ -1,0 +1,11 @@
+import { build } from 'esbuild';
+import fs from 'node:fs';
+await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', outfile: 'dist/app.js', target: 'es2020' });
+const js = fs.readFileSync('dist/app.js', 'utf8').replace(/<\/script/gi, '<\\/script');
+const xb = fs.readFileSync('Xbot.glb').toString('base64');
+const gr = fs.readFileSync('grass1024.jpg').toString('base64');
+const assets = `<script>window.__XBOT_B64="${xb}";window.__GRASS_URI="data:image/jpeg;base64,${gr}";</script>`;
+const html = fs.readFileSync('template.html', 'utf8').replace('<script>/*APP*/</script>', () => `${assets}<script>${js}</script>`);
+fs.mkdirSync('out', { recursive: true });
+fs.writeFileSync('out/index.html', html);
+console.log('ok', (html.length / 1024).toFixed(0) + ' KB');

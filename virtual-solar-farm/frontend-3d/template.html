@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Solar Farm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a cinematic digital twin, calm, golden-hour light.
+   IDEA: an architectural visualisation you can orbit, where staff walk the site.
+   PICTURE: the 3D farm fills the whole screen; UI floats lightly on top.
+   COLOUR and TYPE: warm sun, olive grass, black glass; dark glass UI; Inter + JetBrains Mono.
+   LAYOUT: scene only; tiny HUD corners; character card slides in on click. */
+:root{color-scheme:dark;--ink:#eef1f4;--muted:#a3adba;--glass:rgba(14,18,24,.62);--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2028;color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;touch-action:none}
+#overlay{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #1aa3c4;outline-offset:2px}
+
+.tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:7px;will-change:transform}
+.name{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.name:hover{background:rgba(14,18,24,.82)}
+.name .dot{width:8px;height:8px;border-radius:50%;background:#8a94a3;flex:none}
+.name .nm{font-weight:600;font-size:12.5px}
+.name .rl{font-size:11.5px;color:var(--muted)}
+.name.ping{animation:ping .6s ease-out}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(26,163,196,.55)}100%{box-shadow:0 0 0 12px rgba(26,163,196,0)}}
+.bubble{position:relative;max-width:230px;padding:8px 12px;border-radius:14px;background:rgba(14,18,24,.78);backdrop-filter:blur(10px);color:#eef1f4;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:12.5px;line-height:1.35;font-weight:500;text-align:center;border:1px solid var(--c,#1aa3c4)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:rgba(14,18,24,.9);border-right:1px solid var(--c);border-bottom:1px solid var(--c);transform:translateX(-50%) rotate(45deg)}
+.bubble.think{display:flex;gap:5px;padding:9px 13px;border-style:dashed}
+.bubble.think::after{border-style:dashed}
+.bubble.think i,.live i{width:7px;height:7px;border-radius:50%;background:var(--c,#1aa3c4);animation:blink 1.2s infinite}
+.bubble.think i:nth-child(2),.live i:nth-child(2){animation-delay:.2s}
+.bubble.think i:nth-child(3),.live i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+
+.site{position:absolute;left:0;top:0;padding:3px 9px;border-radius:6px;background:rgba(14,18,24,.5);color:#dfe4ea;font-size:11px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.zone{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:7px 12px;border-radius:10px;background:rgba(14,18,24,.78);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.3);border:1px solid #f5a623;font-size:12px;white-space:nowrap}
+.zone b{font-size:12.5px}
+.zone span{color:#ffc266;font-weight:600}
+.zone[data-tone=ok]{border-color:#2fb36b}.zone[data-tone=ok] span{color:#7be0a6}
+.zone[data-tone=info]{border-color:#3f7fe0}.zone[data-tone=info] span{color:#9cc2ff}
+
+.hud{position:fixed;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#brand{top:14px;left:14px;padding:9px 14px 9px 10px}
+#brand svg{flex:none}
+#brand .t{font-weight:700;font-size:15px;line-height:1.2}
+#brand .s{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#ctrl{left:50%;bottom:16px;transform:translateX(-50%);flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px)}
+.ib{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:13px}
+.ib:hover{background:rgba(255,255,255,.08)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.06)}
+.seg .ib{min-width:44px;min-height:38px}
+.seg [aria-pressed=true]{background:rgba(255,255,255,.16)}
+#inject{background:#f0a23a;color:#1d1300}
+#inject:hover{background:#ffb83d}
+#inject:disabled{background:rgba(255,255,255,.06);color:#7d8794;cursor:default}
+#play .pa{display:block}#play .pl{display:none}
+#play[data-paused="1"] .pa{display:none}#play[data-paused="1"] .pl{display:block}
+
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(520px,calc(100% - 24px))}
+.toast{padding:9px 14px;border-radius:11px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px;font-weight:500;border-left:0;transition:opacity .4s,transform .4s;text-align:center}
+.toast[data-tone=warn]{border-color:#f0a23a}
+.toast[data-tone=ok]{border-color:#3fbf7f}
+.toast.out{opacity:0;transform:translateY(-6px)}
+#hint{position:fixed;right:16px;top:14px;padding:9px 14px;font-size:13px;font-weight:500;transition:opacity .6s}
+#hint.gone{opacity:0;pointer-events:none}
+
+#card{position:fixed;top:14px;right:14px;bottom:14px;width:min(400px,calc(100% - 28px));display:flex;flex-direction:column;border-radius:18px;background:rgba(14,18,24,.8);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translateX(calc(100% + 30px));transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#card.open{transform:none}
+.ch{display:flex;gap:12px;align-items:flex-start;padding:18px 16px 14px 18px;border-top:3px solid var(--c)}
+#cAvatar{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px}
+.ch h2{margin:0;font-size:19px;line-height:1.2}
+#cRole{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:500}
+#cClose{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.07);cursor:pointer;display:grid;place-items:center}
+#cClose:hover{background:rgba(255,255,255,.14)}
+#cBlurb{margin:0;padding:0 18px 12px;color:var(--muted);font-size:13px}
+#cStatus{display:flex;align-items:center;gap:10px;margin:0 18px 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.pill{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600;font-size:12px;color:var(--p)}
+.pill span{width:8px;height:8px;border-radius:50%;background:var(--p)}
+.task{font-size:13px;font-weight:500}
+.sec{margin:0;padding:8px 18px;font-size:12px;font-weight:700;color:var(--muted);border-top:1px solid var(--line)}
+#cScroll{flex:1;overflow-y:auto;padding:4px 18px 12px}
+#cTrace{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+#cTrace li{position:relative;padding-left:14px}
+#cTrace li::before{content:"";position:absolute;left:0;top:5px;bottom:-8px;width:2px;background:rgba(255,255,255,.08)}
+#cTrace li::after{content:"";position:absolute;left:-3px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--k,#8a94a3)}
+#cTrace li[data-k=TRIGGER]{--k:#e09a1a}#cTrace li[data-k=THOUGHT]{--k:#8a94a3}#cTrace li[data-k=ACTION]{--k:#1aa3c4}
+#cTrace li[data-k=OBSERVATION]{--k:#3f7fe0}#cTrace li[data-k=HANDOFF]{--k:#7c5ce0}#cTrace li[data-k=DECISION],#cTrace li[data-k=RESULT]{--k:#2fb36b}
+.meta{display:flex;gap:8px;align-items:baseline;font-size:11.5px}
+.meta time{font-family:"JetBrains Mono",monospace;color:var(--muted)}
+.meta b{font-size:11px;color:var(--k);letter-spacing:.02em}
+.meta .from{color:var(--muted)}
+#cTrace p{margin:2px 0 0;font-size:13.5px}
+#cTrace pre{margin:6px 0 0;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid var(--line);color:#cfe3f5;font:11.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word}
+#cTrace .live{display:flex;align-items:center;gap:5px;color:var(--c);font-weight:600;font-size:12.5px;--c:var(--c)}
+#cTrace .live::after,#cTrace .live::before{display:none}
+.empty{margin:4px 0;color:var(--muted);font-size:13px}
+#cTools{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 16px}
+#cTools code{padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.07);font:12px "JetBrains Mono",monospace}
+.note{font-size:11.5px;color:var(--muted);padding:0 18px 14px}
+#nogl{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px}
+@media (max-width:760px){
+  #card{top:auto;left:10px;right:10px;width:auto;height:62vh;bottom:10px;transform:translateY(calc(100% + 20px))}
+  #card.open{transform:none}
+  .name .rl{display:none}
+  #hint{display:none}
+  .site{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bubble.think i,.live i,.name.ping{animation:none}#card{transition:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="3D view of a solar farm with three AI agents"></div>
+<div id="overlay"></div>
+
+<div id="brand" class="hud">
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="6" fill="#f5a623"/><g stroke="#f5a623" stroke-width="2.2" stroke-linecap="round"><path d="M15 2.5V6M15 24v3.5M2.5 15H6M24 15h3.5M6.2 6.2l2.4 2.4M21.4 21.4l2.4 2.4M6.2 23.8l2.4-2.4M21.4 8.6l2.4-2.4"/></g></svg>
+  <div><div class="t">Virtual Solar Farm</div><div class="s"><span id="clock">Day 1 · 13:38</span> · <span id="kw">1,846 kW</span> · sample data</div></div>
+</div>
+<div id="hint" class="hud">Click a character to see what it is doing</div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="ctrl" class="hud" role="toolbar" aria-label="Simulation">
+  <button id="play" class="ib" type="button" aria-label="Pause" data-paused="0">
+    <svg class="pa" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+    <svg class="pl" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="seg" role="group" aria-label="Speed">
+    <button class="ib" type="button" data-speed="1" aria-pressed="true">1×</button>
+    <button class="ib" type="button" data-speed="2" aria-pressed="false">2×</button>
+    <button class="ib" type="button" data-speed="4" aria-pressed="false">4×</button>
+  </div>
+  <button id="inject" class="ib" type="button">Inject soiling fault</button>
+  <button id="reset" class="ib" type="button">Reset</button>
+</div>
+
+<aside id="card" aria-hidden="true" aria-label="Agent details">
+  <div class="ch">
+    <div id="cAvatar" aria-hidden="true"></div>
+    <div><h2 id="cName"></h2><p id="cRole"></p></div>
+    <button id="cClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <p id="cBlurb"></p>
+  <div id="cStatus"></div>
+  <h3 class="sec">Reasoning and actions (ReAct)</h3>
+  <div id="cScroll"><ol id="cTrace"></ol></div>
+  <h3 class="sec">Tools</h3>
+  <div id="cTools"></div>
+  <div class="note">Tool names match the platform API (tools.json). Data here is simulated.</div>
+</aside>
+<div id="nogl" hidden>This view needs WebGL. Try a recent Chrome, Edge or Safari.</div>
+<script>/*APP*/</script>
+</body>
+</html>

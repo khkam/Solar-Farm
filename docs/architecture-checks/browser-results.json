@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "browser": "headless Microsoft Edge",
+  "http": 50,
+  "tools": 35,
+  "role_tools": {
+    "pe": 27,
+    "ops": 24,
+    "mgr": 27
+  },
+  "nodes": 17,
+  "edges": 22,
+  "scenario_steps": {
+    "main": 9,
+    "partial": 8,
+    "hardware": 7,
+    "rain": 10,
+    "shading": 5,
+    "comm": 3,
+    "daily": 2
+  },
+  "responsive_widths": [
+    375,
+    768,
+    1024,
+    1440
+  ],
+  "checks": [
+    "file:// offline",
+    "all tabs",
+    "role/search/empty filters",
+    "schema dialog/Escape",
+    "all scenario tool links",
+    "flow highlight",
+    "zoom/reset/fullscreen",
+    "pan",
+    "keyboard tabs",
+    "SVG node text bounds",
+    "SVG edge endpoints match declared nodes",
+    "no edges cross unrelated nodes",
+    "local source links",
+    "no body horizontal overflow",
+    "no JS errors",
+    "no HTTP requests"
+  ],
+  "errors": []
+}

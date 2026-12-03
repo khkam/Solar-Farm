@@ -1,0 +1,4229 @@
+{
+  "ok": true,
+  "branch": "main",
+  "module": {
+    "device_id": "INV-12.PV03.M14",
+    "as_of": "2026-12-05T15:35:00+08:00",
+    "data_age_s": 0,
+    "online": true,
+    "string_id": "INV-12.PV03",
+    "position": 14,
+    "status": "normal",
+    "input_voltage_v": 37.0,
+    "input_current_a": 6.99,
+    "output_voltage_v": null,
+    "output_current_a": null,
+    "output_power_w": 258.3,
+    "temp_c": 49.0,
+    "energy_today_kwh": null,
+    "peer_ratio": 1.0,
+    "temp_delta_c": 0.0,
+    "comparable": true
+  },
+  "database": "var\\story-extension\\main-1796283660140205700.sqlite",
+  "tools": [
+    "complete_module_replacement",
+    "create_incident",
+    "create_task",
+    "create_vendor_ticket",
+    "decide_approval",
+    "decide_isolation",
+    "get_device_realtime",
+    "get_isolation",
+    "get_optimizer_findings",
+    "get_optimizers",
+    "get_task",
+    "get_vendor_ticket",
+    "list_anomalies",
+    "list_reports",
+    "rank_optimizers",
+    "request_isolation",
+    "search_history",
+    "submit_report",
+    "update_incident"
+  ],
+  "calls": [
+    {
+      "role": "pe",
+      "tool": "get_optimizer_findings",
+      "arguments": {
+        "plant_id": "plant-a"
+      },
+      "response": {
+        "ok": true,
+        "summary": "1 optimizer findings from persisted daily evidence.",
+        "as_of": "2026-12-03T10:00:00+08:00",
+        "data": {
+          "day": "2026-12-02",
+          "as_of": "2026-12-03T10:00:00+08:00",
+          "pending": false,
+          "findings": [
+            {
+              "device_id": "INV-12.PV03.M14",
+              "consecutive_comparable_days": 2,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 345.0,
+              "median_power_ratio": 0.69,
+              "median_temperature_delta_c": 13.7,
+              "hit": true,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            }
+          ],
+          "finding_total": 1,
+          "daystats": [
+            {
+              "device_id": "INV-12.PV03.M14",
+              "consecutive_comparable_days": 2,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 345.0,
+              "median_power_ratio": 0.69,
+              "median_temperature_delta_c": 13.7,
+              "hit": true,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 1.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.6,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.9,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M06",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M07",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M08",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -1.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M09",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M10",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": 0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M11",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -1.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M12",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M13",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -1.4,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M14",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M15",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.9,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M16",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M17",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.6,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M18",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.8,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M19",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M20",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.1,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M21",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.4,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M22",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.6,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.8,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M06",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M07",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M08",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M09",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.1,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M10",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.8,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M11",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M12",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M13",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M14",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.03,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M15",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M16",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.9,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M17",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M18",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.7,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M19",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M20",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M21",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M22",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.4,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 1.3,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.03,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-02",
+              "comparable": true,
+              "coverage_minutes": 345.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-02T18:00:00+08:00",
+              "current_resolution": null
+            }
+          ],
+          "total": 396,
+          "truncated": true,
+          "next_cursor": "NTA=",
+          "evidence_at": "2026-12-02T18:00:00+08:00"
+        },
+        "truncated": true,
+        "total": 396
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "search_history",
+      "arguments": {
+        "plant_id": "plant-a",
+        "query": "soiling"
+      },
+      "response": {
+        "ok": true,
+        "summary": "2 matching historical records; observations bounded by replay time.",
+        "as_of": "2026-12-03T10:00:00+08:00",
+        "data": {
+          "items": [
+            {
+              "id": "HI-1121",
+              "kind": "incidents",
+              "time": "2026-11-21T18:00:00+08:00",
+              "source": "historical",
+              "record": {
+                "incident_id": "HI-1121",
+                "opened_at": "2026-11-21T18:00:00+08:00",
+                "closed_at": "2026-11-24T11:30:00+08:00",
+                "device": "INV-07",
+                "targets": "[\"INV-07.PV10\", \"INV-07.PV11\", \"INV-07.PV12\", \"INV-07.PV13\", \"INV-07.PV14\", \"INV-07.PV15\"]",
+                "title": "INV-07 block PV10-15 mild soiling",
+                "symptom": "Peer ratio about 95% at opening; inspection found soiling; forecast heavy rain 11/22 available for decision",
+                "diagnosis": "Soiling; 25 mm rain on 11/22 only removed ~40% of the loss (ratio 90% -> 94%)",
+                "resolution": "Cleaned by SunBright/R-09 11/24 10:30, recovered to ~99%. Lesson: rain alone is not reliable cleaning here",
+                "loss_kwh": 60.5,
+                "cost_rm": 300.0,
+                "status": "closed",
+                "source": "historical"
+              }
+            },
+            {
+              "id": "HT-1121-1",
+              "kind": "tasks",
+              "time": "2026-11-21T10:00:00+08:00",
+              "source": "historical",
+              "record": {
+                "task_id": "HT-1121-1",
+                "incident_id": "HI-1121",
+                "kind": "drone_inspection",
+                "assignee": "D-01",
+                "created_at": "2026-11-21T10:00:00+08:00",
+                "done_at": "2026-11-21T10:06:00+08:00",
+                "params": "{\"mode\": \"rgb\", \"targets\": [\"INV-07.PV10\", \"INV-07.PV11\", \"INV-07.PV12\", \"INV-07.PV13\", \"INV-07.PV14\", \"INV-07.PV15\"]}",
+                "result": "{\"finding\": \"soiling\", \"coverage_pct\": 55}",
+                "status": "done",
+                "source": "historical"
+              }
+            }
+          ],
+          "next_cursor": null,
+          "total": 2,
+          "truncated": false,
+          "as_of": "2026-12-03T10:00:00+08:00",
+          "start_time": "2026-11-20T00:00:00+08:00",
+          "end_time": "2026-12-03T10:00:00+08:00"
+        },
+        "truncated": false,
+        "total": 2
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "create_incident",
+      "arguments": {
+        "title": "Persistent module power/temperature deviation",
+        "targets": [
+          "INV-12.PV03.M14"
+        ],
+        "idempotency_key": "micro"
+      },
+      "response": {
+        "ok": true,
+        "summary": "INC-0001: investigation opened.",
+        "as_of": "2026-12-03T10:00:00+08:00",
+        "data": {
+          "incident_id": "INC-0001",
+          "title": "Persistent module power/temperature deviation",
+          "status": "open",
+          "trigger": null,
+          "targets": [
+            "INV-12.PV03.M14"
+          ],
+          "assignee": "pe",
+          "hypotheses": [],
+          "root_cause": null,
+          "est_loss_kwh": null,
+          "est_loss_value": null,
+          "created_at": "2026-12-03T10:00:00+08:00",
+          "updated_at": "2026-12-03T10:00:00+08:00",
+          "resolved_at": null
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "create_task",
+      "arguments": {
+        "type": "drone_inspection",
+        "targets": [
+          "INV-12.PV03"
+        ],
+        "asset_id": "D-02",
+        "incident_id": "INC-0001",
+        "reason": "Investigate observed module anomaly",
+        "idempotency_key": "micro-inspect"
+      },
+      "response": {
+        "ok": true,
+        "summary": "T-0001: in_progress.",
+        "as_of": "2026-12-03T10:00:00+08:00",
+        "data": {
+          "task_id": "T-0001",
+          "type": "drone_inspection",
+          "targets": [
+            "INV-12.PV03"
+          ],
+          "asset_id": "D-02",
+          "incident_id": "INC-0001",
+          "reason": "Investigate observed module anomaly",
+          "priority": "medium",
+          "scheduled_for": "2026-12-03T10:00:00+08:00",
+          "est_cost": 0,
+          "currency": "MYR",
+          "status": "in_progress",
+          "eta": "2026-12-03T10:06:00+08:00",
+          "started_at": "2026-12-03T10:00:00+08:00",
+          "completed_at": null,
+          "result": null,
+          "progress": 0,
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:00:00+08:00",
+          "approval_id": null
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_task",
+      "arguments": {
+        "task_id": "T-0001"
+      },
+      "response": {
+        "ok": true,
+        "summary": "Task T-0001 status and observed result.",
+        "as_of": "2026-12-03T10:06:00+08:00",
+        "data": {
+          "task_id": "T-0001",
+          "type": "drone_inspection",
+          "targets": [
+            "INV-12.PV03"
+          ],
+          "asset_id": "D-02",
+          "incident_id": "INC-0001",
+          "reason": "Investigate observed module anomaly",
+          "priority": "medium",
+          "scheduled_for": "2026-12-03T10:00:00+08:00",
+          "est_cost": 0,
+          "currency": "MYR",
+          "status": "completed",
+          "eta": "2026-12-03T10:06:00+08:00",
+          "started_at": "2026-12-03T10:00:00+08:00",
+          "completed_at": "2026-12-03T10:06:00+08:00",
+          "result": {
+            "finding": "hotspot",
+            "coverage": null,
+            "cracks": true,
+            "hotspots": 1,
+            "image_url": null
+          },
+          "progress": 1,
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:00:00+08:00",
+          "approval_id": null
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "rank_optimizers",
+      "arguments": {
+        "plant_id": "plant-a",
+        "metric": "temp_delta_c"
+      },
+      "response": {
+        "ok": true,
+        "summary": "396 comparable optimizer readings ranked by temp_delta_c.",
+        "as_of": "2026-12-03T10:05:00+08:00",
+        "data": {
+          "items": [
+            {
+              "device_id": "INV-12.PV03.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 4.4,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 164.3,
+              "temp_c": 64.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.64,
+              "temp_delta_c": 18.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV17.M17",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV17",
+              "position": 17,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.77,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.4,
+              "temp_c": 48.5,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 2.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV06.M17",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV06",
+              "position": 17,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.9,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.1,
+              "temp_c": 47.6,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 2.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M16",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 16,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.82,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.4,
+              "temp_c": 47.6,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV05.M13",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV05",
+              "position": 13,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 7.0,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 262.8,
+              "temp_c": 47.6,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.8,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV01.M01",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV01",
+              "position": 1,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.95,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.7,
+              "temp_c": 47.5,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.8,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M01",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 1,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.77,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 254.6,
+              "temp_c": 47.5,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.8,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV16.M07",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV16",
+              "position": 7,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.95,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 260.4,
+              "temp_c": 47.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.8,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV09.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV09",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.67,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 248.0,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV17.M10",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV17",
+              "position": 10,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.63,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 248.5,
+              "temp_c": 47.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 1.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV13.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV13",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.96,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 259.4,
+              "temp_c": 47.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV13.M16",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV13",
+              "position": 16,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.84,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 254.8,
+              "temp_c": 47.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M06",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 6,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.74,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.7,
+              "temp_c": 47.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV01.M04",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV01",
+              "position": 4,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.83,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 254.4,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 1.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV02.M04",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV02",
+              "position": 4,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 7.0,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 260.9,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV09.M01",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV09",
+              "position": 1,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.97,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.2,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.03,
+              "temp_delta_c": 1.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV15.M20",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV15",
+              "position": 20,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.77,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 252.8,
+              "temp_c": 47.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M10",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 10,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.78,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 250.4,
+              "temp_c": 47.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 1.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV07.M15",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV07",
+              "position": 15,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.66,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 248.0,
+              "temp_c": 47.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 1.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV09.M02",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV09",
+              "position": 2,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.89,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.1,
+              "temp_c": 46.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.03,
+              "temp_delta_c": 1.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV15.M06",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV15",
+              "position": 6,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.79,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.2,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M07",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 7,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.83,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.6,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.3,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV06.M10",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV06",
+              "position": 10,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 7.05,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 264.7,
+              "temp_c": 46.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.03,
+              "temp_delta_c": 1.3,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV16.M02",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV16",
+              "position": 2,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.8,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.2,
+              "temp_c": 47.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.3,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV08.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV08",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.98,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 260.4,
+              "temp_c": 47.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.2,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV13.M09",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV13",
+              "position": 9,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 7.05,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 262.1,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.2,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M02",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 2,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.87,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.1,
+              "temp_c": 46.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.2,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV08.M04",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV08",
+              "position": 4,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.74,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.5,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV09.M12",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV09",
+              "position": 12,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.81,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 255.4,
+              "temp_c": 46.6,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV14.M20",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV14",
+              "position": 20,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.92,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.0,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M21",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 21,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.93,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.5,
+              "temp_c": 46.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV01.M18",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV01",
+              "position": 18,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.79,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.2,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV02.M16",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV02",
+              "position": 16,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.86,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.6,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M05",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 5,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.97,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 260.1,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M12",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 12,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.86,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.3,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV04.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV04",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.97,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 259.3,
+              "temp_c": 46.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV05.M11",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV05",
+              "position": 11,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.81,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 255.7,
+              "temp_c": 46.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV05.M17",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV05",
+              "position": 17,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.91,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.2,
+              "temp_c": 46.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV09.M15",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV09",
+              "position": 15,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.61,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 249.1,
+              "temp_c": 46.5,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV10.M12",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV10",
+              "position": 12,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.91,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.4,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV16.M09",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV16",
+              "position": 9,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.89,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 255.3,
+              "temp_c": 47.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV18.M03",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV18",
+              "position": 3,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.97,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 262.2,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV18.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV18",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 7.02,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 263.3,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 1.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV12.M11",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV12",
+              "position": 11,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.96,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 259.5,
+              "temp_c": 47.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV07.M14",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV07",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.7,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 250.0,
+              "temp_c": 46.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV11.M02",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV11",
+              "position": 2,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.84,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.2,
+              "temp_c": 46.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV11.M09",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV11",
+              "position": 9,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.83,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 255.2,
+              "temp_c": 46.8,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV13.M18",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV13",
+              "position": 18,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.65,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 250.3,
+              "temp_c": 46.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.97,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV13.M21",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV13",
+              "position": 21,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.96,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 259.6,
+              "temp_c": 46.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.01,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV16.M19",
+              "as_of": "2026-12-03T10:05:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV16",
+              "position": 19,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.64,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 248.6,
+              "temp_c": 46.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.97,
+              "temp_delta_c": 0.9,
+              "comparable": true
+            }
+          ],
+          "next_cursor": "NTA=",
+          "total": 396,
+          "truncated": true,
+          "metric": "temp_delta_c",
+          "as_of": "2026-12-03T10:05:00+08:00",
+          "irradiance_threshold_w_m2": 500
+        },
+        "truncated": true,
+        "total": 396
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "create_vendor_ticket",
+      "arguments": {
+        "target": "INV-12.PV03.M14",
+        "incident_id": "INC-0001",
+        "symptom": "Observed module power deficit and excess temperature",
+        "evidence": [
+          "optimizer:INV-12.PV03.M14@2026-12-02",
+          "task:T-0001"
+        ],
+        "idempotency_key": "vendor"
+      },
+      "response": {
+        "ok": true,
+        "summary": "VT-0001: simulated request submitted; no warranty determination.",
+        "as_of": "2026-12-03T10:06:00+08:00",
+        "data": {
+          "ticket_id": "VT-0001",
+          "target": "INV-12.PV03.M14",
+          "incident_id": "INC-0001",
+          "symptom": "Observed module power deficit and excess temperature",
+          "evidence": [
+            {
+              "ref": "optimizer:INV-12.PV03.M14@2026-12-02",
+              "observed_at": "2026-12-02T18:00:00+08:00",
+              "finding": "optimizer_joint_power_temperature"
+            },
+            {
+              "ref": "task:T-0001",
+              "observed_at": "2026-12-03T10:06:00+08:00",
+              "finding": "hotspot"
+            }
+          ],
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:06:00+08:00",
+          "status": "submitted",
+          "simulated": true,
+          "reply_due_at": "2026-12-04T15:00:00+08:00",
+          "reply": null,
+          "visit_at": null,
+          "visited_at": null,
+          "warranty_decision": null,
+          "charge_rm": null,
+          "hardware_evidence": true,
+          "service": "Simulated component service; no external message sent."
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_vendor_ticket",
+      "arguments": {
+        "ticket_id": "VT-0001"
+      },
+      "response": {
+        "ok": true,
+        "summary": "VT-0001: visit_scheduled.",
+        "as_of": "2026-12-04T15:00:00+08:00",
+        "data": {
+          "ticket_id": "VT-0001",
+          "target": "INV-12.PV03.M14",
+          "incident_id": "INC-0001",
+          "symptom": "Observed module power deficit and excess temperature",
+          "evidence": [
+            {
+              "ref": "optimizer:INV-12.PV03.M14@2026-12-02",
+              "observed_at": "2026-12-02T18:00:00+08:00",
+              "finding": "optimizer_joint_power_temperature"
+            },
+            {
+              "ref": "task:T-0001",
+              "observed_at": "2026-12-03T10:06:00+08:00",
+              "finding": "hotspot"
+            }
+          ],
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:06:00+08:00",
+          "status": "visit_scheduled",
+          "simulated": true,
+          "reply_due_at": "2026-12-04T15:00:00+08:00",
+          "reply": {
+            "at": "2026-12-04T15:00:00+08:00",
+            "simulated": true,
+            "text": "Hardware evidence received; simulated technician visit scheduled. Warranty and charges undetermined."
+          },
+          "visit_at": "2026-12-05T14:00:00+08:00",
+          "visited_at": null,
+          "warranty_decision": null,
+          "charge_rm": null,
+          "hardware_evidence": true,
+          "service": "Simulated component service; no external message sent."
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "list_anomalies",
+      "arguments": {
+        "plant_id": "plant-a",
+        "status": "open"
+      },
+      "response": {
+        "ok": true,
+        "summary": "1 matching records.",
+        "as_of": "2026-12-05T10:25:00+08:00",
+        "data": {
+          "items": [
+            {
+              "anomaly_id": "ANO-0001",
+              "rule": "string_below_baseline",
+              "targets": [
+                "INV-09.PV07",
+                "INV-09.PV08",
+                "INV-09.PV09",
+                "INV-09.PV10",
+                "INV-09.PV11",
+                "INV-09.PV12"
+              ],
+              "started_at": "2026-12-05T10:00:00+08:00",
+              "detected_at": "2026-12-05T10:25:00+08:00",
+              "ended_at": null,
+              "metric": "baseline_ratio",
+              "value": 0.8,
+              "threshold": 0.8,
+              "status": "open",
+              "incident_id": "INC-0002"
+            }
+          ],
+          "next_cursor": null,
+          "total": 1,
+          "truncated": false
+        },
+        "truncated": false,
+        "total": 1
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "create_task",
+      "arguments": {
+        "type": "drone_inspection",
+        "targets": [
+          "INV-09.PV07",
+          "INV-09.PV08",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV11",
+          "INV-09.PV12"
+        ],
+        "asset_id": "D-02",
+        "incident_id": "INC-0002",
+        "reason": "Inspect weak block",
+        "idempotency_key": "soil-inspect"
+      },
+      "response": {
+        "ok": true,
+        "summary": "T-0002: in_progress.",
+        "as_of": "2026-12-05T10:25:00+08:00",
+        "data": {
+          "task_id": "T-0002",
+          "type": "drone_inspection",
+          "targets": [
+            "INV-09.PV07",
+            "INV-09.PV08",
+            "INV-09.PV09",
+            "INV-09.PV10",
+            "INV-09.PV11",
+            "INV-09.PV12"
+          ],
+          "asset_id": "D-02",
+          "incident_id": "INC-0002",
+          "reason": "Inspect weak block",
+          "priority": "medium",
+          "scheduled_for": "2026-12-05T10:25:00+08:00",
+          "est_cost": 0,
+          "currency": "MYR",
+          "status": "in_progress",
+          "eta": "2026-12-05T10:31:00+08:00",
+          "started_at": "2026-12-05T10:25:00+08:00",
+          "completed_at": null,
+          "result": null,
+          "progress": 0,
+          "created_by": "ops",
+          "created_at": "2026-12-05T10:25:00+08:00",
+          "approval_id": null
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_task",
+      "arguments": {
+        "task_id": "T-0002"
+      },
+      "response": {
+        "ok": true,
+        "summary": "Task T-0002 status and observed result.",
+        "as_of": "2026-12-05T10:31:00+08:00",
+        "data": {
+          "task_id": "T-0002",
+          "type": "drone_inspection",
+          "targets": [
+            "INV-09.PV07",
+            "INV-09.PV08",
+            "INV-09.PV09",
+            "INV-09.PV10",
+            "INV-09.PV11",
+            "INV-09.PV12"
+          ],
+          "asset_id": "D-02",
+          "incident_id": "INC-0002",
+          "reason": "Inspect weak block",
+          "priority": "medium",
+          "scheduled_for": "2026-12-05T10:25:00+08:00",
+          "est_cost": 0,
+          "currency": "MYR",
+          "status": "completed",
+          "eta": "2026-12-05T10:31:00+08:00",
+          "started_at": "2026-12-05T10:25:00+08:00",
+          "completed_at": "2026-12-05T10:31:00+08:00",
+          "result": {
+            "finding": "soiling",
+            "coverage": 0.79,
+            "cracks": false,
+            "hotspots": 0,
+            "image_url": null
+          },
+          "progress": 1,
+          "created_by": "ops",
+          "created_at": "2026-12-05T10:25:00+08:00",
+          "approval_id": null
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "create_task",
+      "arguments": {
+        "type": "robot_cleaning",
+        "targets": [
+          "INV-09.PV07",
+          "INV-09.PV08",
+          "INV-09.PV09",
+          "INV-09.PV10",
+          "INV-09.PV11",
+          "INV-09.PV12"
+        ],
+        "asset_id": "R-09",
+        "incident_id": "INC-0002",
+        "reason": "Confirmed soiling",
+        "idempotency_key": "clean"
+      },
+      "response": {
+        "ok": true,
+        "summary": "T-0003: pending_approval.",
+        "as_of": "2026-12-05T10:31:00+08:00",
+        "data": {
+          "task_id": "T-0003",
+          "type": "robot_cleaning",
+          "targets": [
+            "INV-09.PV07",
+            "INV-09.PV08",
+            "INV-09.PV09",
+            "INV-09.PV10",
+            "INV-09.PV11",
+            "INV-09.PV12"
+          ],
+          "asset_id": "R-09",
+          "incident_id": "INC-0002",
+          "reason": "Confirmed soiling",
+          "priority": "medium",
+          "scheduled_for": "2026-12-05T10:31:00+08:00",
+          "est_cost": 300,
+          "currency": "MYR",
+          "status": "pending_approval",
+          "eta": null,
+          "started_at": null,
+          "completed_at": null,
+          "result": null,
+          "progress": 0,
+          "created_by": "ops",
+          "created_at": "2026-12-05T10:31:00+08:00",
+          "approval_id": "APR-0001"
+        }
+      }
+    },
+    {
+      "role": "mgr",
+      "tool": "decide_approval",
+      "arguments": {
+        "approval_id": "APR-0001",
+        "decision": "approve"
+      },
+      "response": {
+        "ok": true,
+        "summary": "APR-0001: approved.",
+        "as_of": "2026-12-05T10:31:00+08:00",
+        "data": {
+          "approval_id": "APR-0001",
+          "subject": {
+            "kind": "task",
+            "id": "T-0003"
+          },
+          "requested_by": "ops",
+          "approver_role": "mgr",
+          "summary": "task T-0003 requests approval.",
+          "cost": 300,
+          "benefit": {
+            "cost": 300,
+            "loss_per_day": 12.8,
+            "payback_days": 23.4,
+            "projection_method": "current_deficit_historical_weather",
+            "current_evidence_end": "2026-12-05T10:30:00+08:00",
+            "horizon_days": 30,
+            "projected_30d_benefit": 384.0,
+            "evidence_start": "2026-12-04T00:00:00+08:00",
+            "evidence_end": "2026-12-04T23:59:59+08:00",
+            "observed_points": {
+              "INV-09.PV07": 97,
+              "INV-09.PV08": 97,
+              "INV-09.PV09": 97,
+              "INV-09.PV10": 97,
+              "INV-09.PV11": 97,
+              "INV-09.PV12": 97
+            },
+            "assumptions": [
+              "Project the latest six consecutive comparable baseline deficits over prior-day healthy comparable energy when available; otherwise repeat prior-day loss for 30 days.",
+              "Historical observed irradiance is the weather proxy; no future observations are used.",
+              "Assume full removal of the measured recoverable loss and unchanged tariff.",
+              "At least 120 minutes of comparable evidence per target is required."
+            ]
+          },
+          "status": "approved",
+          "decision": {
+            "by": "mgr",
+            "decision": "approve",
+            "comment": null,
+            "decided_at": "2026-12-05T10:31:00+08:00"
+          },
+          "policy": {
+            "manager_limit": 300,
+            "minimum_benefit": 300,
+            "horizon_days": 30,
+            "manager_eligible": true
+          },
+          "created_at": "2026-12-05T10:31:00+08:00",
+          "incident_id": "INC-0002"
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "update_incident",
+      "arguments": {
+        "incident_id": "INC-0002",
+        "status": "resolved"
+      },
+      "response": {
+        "ok": true,
+        "summary": "Updated INC-0002: resolved.",
+        "as_of": "2026-12-05T11:20:00+08:00",
+        "data": {
+          "incident_id": "INC-0002",
+          "title": "INV-09 strings below baseline",
+          "status": "resolved",
+          "trigger": {
+            "kind": "anomaly",
+            "id": "ANO-0001"
+          },
+          "targets": [
+            "INV-09.PV07",
+            "INV-09.PV08",
+            "INV-09.PV09",
+            "INV-09.PV10",
+            "INV-09.PV11",
+            "INV-09.PV12"
+          ],
+          "assignee": "pe",
+          "hypotheses": [],
+          "root_cause": null,
+          "est_loss_kwh": null,
+          "est_loss_value": null,
+          "created_at": "2026-12-05T10:25:00+08:00",
+          "updated_at": "2026-12-05T11:20:00+08:00",
+          "resolved_at": "2026-12-05T11:20:00+08:00",
+          "linked": {
+            "tasks": [
+              "T-0002",
+              "T-0003"
+            ],
+            "commands": [],
+            "approvals": [
+              "APR-0001"
+            ],
+            "vendor_tickets": [],
+            "isolations": []
+          },
+          "timeline": [
+            {
+              "time": "2026-12-05T10:25:00+08:00",
+              "kind": "status",
+              "agent": "human",
+              "status": "open"
+            },
+            {
+              "time": "2026-12-05T10:25:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "create_task",
+                "path": null,
+                "params": {
+                  "type": "drone_inspection",
+                  "targets": [
+                    "INV-09.PV07",
+                    "INV-09.PV08",
+                    "INV-09.PV09",
+                    "INV-09.PV10",
+                    "INV-09.PV11",
+                    "INV-09.PV12"
+                  ],
+                  "asset_id": "D-02",
+                  "incident_id": "INC-0002",
+                  "reason": "Inspect weak block",
+                  "idempotency_key": "soil-inspect",
+                  "priority": null,
+                  "scheduled_for": null
+                },
+                "response_summary": "T-0002: in_progress."
+              }
+            },
+            {
+              "time": "2026-12-05T10:25:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "T-0002: in_progress."
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "link",
+              "task_id": "T-0002",
+              "status": "completed"
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "get_task",
+                "path": null,
+                "params": {
+                  "task_id": "T-0002"
+                },
+                "response_summary": "Task T-0002 status and observed result."
+              }
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "Task T-0002 status and observed result."
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "create_task",
+                "path": null,
+                "params": {
+                  "type": "robot_cleaning",
+                  "targets": [
+                    "INV-09.PV07",
+                    "INV-09.PV08",
+                    "INV-09.PV09",
+                    "INV-09.PV10",
+                    "INV-09.PV11",
+                    "INV-09.PV12"
+                  ],
+                  "asset_id": "R-09",
+                  "incident_id": "INC-0002",
+                  "reason": "Confirmed soiling",
+                  "idempotency_key": "clean",
+                  "priority": null,
+                  "scheduled_for": null
+                },
+                "response_summary": "T-0003: pending_approval."
+              }
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "T-0003: pending_approval."
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "action",
+              "agent": "mgr",
+              "tool_call": {
+                "method": "decide_approval",
+                "path": null,
+                "params": {
+                  "approval_id": "APR-0001",
+                  "decision": "approve",
+                  "comment": null
+                },
+                "response_summary": "APR-0001: approved."
+              }
+            },
+            {
+              "time": "2026-12-05T10:31:00+08:00",
+              "kind": "observation",
+              "agent": "mgr",
+              "text": "APR-0001: approved."
+            },
+            {
+              "time": "2026-12-05T10:44:00+08:00",
+              "kind": "link",
+              "task_id": "T-0003",
+              "status": "completed"
+            },
+            {
+              "time": "2026-12-05T11:15:00+08:00",
+              "kind": "status",
+              "agent": "platform",
+              "anomaly_id": "ANO-0001",
+              "status": "recovered"
+            },
+            {
+              "time": "2026-12-05T11:20:00+08:00",
+              "kind": "status",
+              "agent": "pe",
+              "status": "resolved"
+            }
+          ],
+          "metrics": {}
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_vendor_ticket",
+      "arguments": {
+        "ticket_id": "VT-0001"
+      },
+      "response": {
+        "ok": true,
+        "summary": "VT-0001: technician_arrived.",
+        "as_of": "2026-12-05T14:00:00+08:00",
+        "data": {
+          "ticket_id": "VT-0001",
+          "target": "INV-12.PV03.M14",
+          "incident_id": "INC-0001",
+          "symptom": "Observed module power deficit and excess temperature",
+          "evidence": [
+            {
+              "ref": "optimizer:INV-12.PV03.M14@2026-12-02",
+              "observed_at": "2026-12-02T18:00:00+08:00",
+              "finding": "optimizer_joint_power_temperature"
+            },
+            {
+              "ref": "task:T-0001",
+              "observed_at": "2026-12-03T10:06:00+08:00",
+              "finding": "hotspot"
+            }
+          ],
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:06:00+08:00",
+          "status": "technician_arrived",
+          "simulated": true,
+          "reply_due_at": "2026-12-04T15:00:00+08:00",
+          "reply": {
+            "at": "2026-12-04T15:00:00+08:00",
+            "simulated": true,
+            "text": "Hardware evidence received; simulated technician visit scheduled. Warranty and charges undetermined."
+          },
+          "visit_at": "2026-12-05T14:00:00+08:00",
+          "visited_at": "2026-12-05T14:00:00+08:00",
+          "warranty_decision": null,
+          "charge_rm": null,
+          "hardware_evidence": true,
+          "service": "Simulated component service; no external message sent."
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "request_isolation",
+      "arguments": {
+        "target": "INV-12.PV03",
+        "incident_id": "INC-0001",
+        "reason": "Replace observed faulty module",
+        "duration_minutes": 120,
+        "idempotency_key": "isolate"
+      },
+      "response": {
+        "ok": true,
+        "summary": "ISO-0001: manager or human approval required before isolation.",
+        "as_of": "2026-12-05T14:00:00+08:00",
+        "data": {
+          "isolation_id": "ISO-0001",
+          "target": "INV-12.PV03",
+          "incident_id": "INC-0001",
+          "reason": "Replace observed faulty module",
+          "duration_minutes": 120,
+          "created_at": "2026-12-05T14:00:00+08:00",
+          "created_by": "ops",
+          "status": "pending_approval",
+          "decision": null,
+          "started_at": null,
+          "expires_at": null,
+          "estimated_energy_impact_kwh": 14.8,
+          "impact_assumption": "Hold latest observed power constant for the requested duration; estimate, not a forecast.",
+          "replacement": null,
+          "simulated": true
+        }
+      }
+    },
+    {
+      "role": "mgr",
+      "tool": "decide_isolation",
+      "arguments": {
+        "isolation_id": "ISO-0001",
+        "decision": "approve",
+        "idempotency_key": "approve-isolation"
+      },
+      "response": {
+        "ok": true,
+        "summary": "ISO-0001: active.",
+        "as_of": "2026-12-05T14:00:00+08:00",
+        "data": {
+          "isolation_id": "ISO-0001",
+          "target": "INV-12.PV03",
+          "incident_id": "INC-0001",
+          "reason": "Replace observed faulty module",
+          "duration_minutes": 120,
+          "created_at": "2026-12-05T14:00:00+08:00",
+          "created_by": "ops",
+          "status": "active",
+          "decision": {
+            "by": "mgr",
+            "decision": "approve",
+            "comment": null,
+            "at": "2026-12-05T14:00:00+08:00"
+          },
+          "started_at": "2026-12-05T14:00:00+08:00",
+          "expires_at": "2026-12-05T16:00:00+08:00",
+          "estimated_energy_impact_kwh": 14.8,
+          "impact_assumption": "Hold latest observed power constant for the requested duration; estimate, not a forecast.",
+          "replacement": null,
+          "simulated": true
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_isolation",
+      "arguments": {
+        "isolation_id": "ISO-0001"
+      },
+      "response": {
+        "ok": true,
+        "summary": "ISO-0001: active.",
+        "as_of": "2026-12-05T14:00:00+08:00",
+        "data": {
+          "isolation_id": "ISO-0001",
+          "target": "INV-12.PV03",
+          "incident_id": "INC-0001",
+          "reason": "Replace observed faulty module",
+          "duration_minutes": 120,
+          "created_at": "2026-12-05T14:00:00+08:00",
+          "created_by": "ops",
+          "status": "active",
+          "decision": {
+            "by": "mgr",
+            "decision": "approve",
+            "comment": null,
+            "at": "2026-12-05T14:00:00+08:00"
+          },
+          "started_at": "2026-12-05T14:00:00+08:00",
+          "expires_at": "2026-12-05T16:00:00+08:00",
+          "estimated_energy_impact_kwh": 14.8,
+          "impact_assumption": "Hold latest observed power constant for the requested duration; estimate, not a forecast.",
+          "replacement": null,
+          "simulated": true
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "get_device_realtime",
+      "arguments": {
+        "device_id": "INV-12.PV03"
+      },
+      "response": {
+        "ok": true,
+        "summary": "INV-12.PV03 telemetry as of 2026-12-05T14:55:00+08:00.",
+        "as_of": "2026-12-05T14:55:00+08:00",
+        "data": {
+          "string_id": "INV-12.PV03",
+          "inverter_id": "INV-12",
+          "mppt": 2,
+          "modules": 22,
+          "module_wp": 580,
+          "voltage_v": 824.0,
+          "current_a": 0.0,
+          "power_kw": 0.0,
+          "peer_ratio": null,
+          "baseline_ratio": null,
+          "status": "planned_outage",
+          "low_since": null,
+          "est_loss_today_kwh": 6.3,
+          "optimizer_count": 22,
+          "comparable": false,
+          "reference_eligible": false,
+          "known_abnormal": false,
+          "low_run": 0,
+          "recovery_run": 0,
+          "as_of": "2026-12-05T14:55:00+08:00",
+          "data_age_s": 0
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "complete_module_replacement",
+      "arguments": {
+        "isolation_id": "ISO-0001",
+        "module_id": "INV-12.PV03.M14",
+        "evidence": [
+          "optimizer:INV-12.PV03.M14@2026-12-02",
+          "task:T-0001"
+        ],
+        "idempotency_key": "replace"
+      },
+      "response": {
+        "ok": true,
+        "summary": "Simulated module replacement recorded; observed recovery still requires verification.",
+        "as_of": "2026-12-05T15:00:00+08:00",
+        "data": {
+          "isolation_id": "ISO-0001",
+          "target": "INV-12.PV03",
+          "incident_id": "INC-0001",
+          "reason": "Replace observed faulty module",
+          "duration_minutes": 120,
+          "created_at": "2026-12-05T14:00:00+08:00",
+          "created_by": "ops",
+          "status": "completed",
+          "decision": {
+            "by": "mgr",
+            "decision": "approve",
+            "comment": null,
+            "at": "2026-12-05T14:00:00+08:00"
+          },
+          "started_at": "2026-12-05T14:00:00+08:00",
+          "expires_at": "2026-12-05T16:00:00+08:00",
+          "estimated_energy_impact_kwh": 14.8,
+          "impact_assumption": "Hold latest observed power constant for the requested duration; estimate, not a forecast.",
+          "replacement": {
+            "module_id": "INV-12.PV03.M14",
+            "completed_at": "2026-12-05T15:00:00+08:00",
+            "completed_by": "ops",
+            "evidence": [
+              {
+                "ref": "optimizer:INV-12.PV03.M14@2026-12-02",
+                "observed_at": "2026-12-02T18:00:00+08:00",
+                "finding": "optimizer_joint_power_temperature"
+              },
+              {
+                "ref": "task:T-0001",
+                "observed_at": "2026-12-03T10:06:00+08:00",
+                "finding": "hotspot"
+              }
+            ],
+            "simulated": true,
+            "charge_rm": null,
+            "warranty_decision": null
+          },
+          "simulated": true,
+          "ended_at": "2026-12-05T15:00:00+08:00"
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "get_optimizers",
+      "arguments": {
+        "string_id": "INV-12.PV03"
+      },
+      "response": {
+        "ok": true,
+        "summary": "22 optimizer observations available.",
+        "as_of": "2026-12-05T15:35:00+08:00",
+        "data": {
+          "items": [
+            {
+              "device_id": "INV-12.PV03.M01",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 1,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.95,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.4,
+              "temp_c": 50.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.2,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M02",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 2,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.15,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 263.6,
+              "temp_c": 49.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 0.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M03",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 3,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.15,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 263.9,
+              "temp_c": 49.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": 0.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M04",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 4,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.14,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 264.6,
+              "temp_c": 48.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": -0.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M05",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 5,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.15,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 262.8,
+              "temp_c": 47.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.02,
+              "temp_delta_c": -1.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M06",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 6,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.9,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.8,
+              "temp_c": 49.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.3,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M07",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 7,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.21,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 265.3,
+              "temp_c": 48.6,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.03,
+              "temp_delta_c": -0.4,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M08",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 8,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.01,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.3,
+              "temp_c": 49.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M09",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 9,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.89,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 256.7,
+              "temp_c": 47.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": -1.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M10",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 10,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.89,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.3,
+              "temp_c": 51.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": 2.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M11",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 11,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.83,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.7,
+              "temp_c": 48.2,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": -0.8,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M12",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 12,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.87,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 255.4,
+              "temp_c": 49.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.99,
+              "temp_delta_c": 0.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M13",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 13,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.06,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.3,
+              "temp_c": 48.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": -0.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M14",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 14,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.99,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.3,
+              "temp_c": 49.0,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.0,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M15",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 15,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.19,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 265.2,
+              "temp_c": 49.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.03,
+              "temp_delta_c": 0.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M16",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 16,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.91,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.8,
+              "temp_c": 49.7,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M17",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 17,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.85,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 252.6,
+              "temp_c": 48.9,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": -0.1,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M18",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 18,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.98,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 259.0,
+              "temp_c": 49.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 0.3,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M19",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 19,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 6.83,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 253.3,
+              "temp_c": 48.5,
+              "energy_today_kwh": null,
+              "peer_ratio": 0.98,
+              "temp_delta_c": -0.5,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M20",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 20,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.93,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.5,
+              "temp_c": 48.4,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": -0.6,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M21",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 21,
+              "status": "normal",
+              "input_voltage_v": 37.0,
+              "input_current_a": 7.0,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 258.6,
+              "temp_c": 48.3,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": -0.7,
+              "comparable": true
+            },
+            {
+              "device_id": "INV-12.PV03.M22",
+              "as_of": "2026-12-05T15:35:00+08:00",
+              "data_age_s": 0,
+              "online": true,
+              "string_id": "INV-12.PV03",
+              "position": 22,
+              "status": "normal",
+              "input_voltage_v": 38.0,
+              "input_current_a": 6.93,
+              "output_voltage_v": null,
+              "output_current_a": null,
+              "output_power_w": 257.9,
+              "temp_c": 50.1,
+              "energy_today_kwh": null,
+              "peer_ratio": 1.0,
+              "temp_delta_c": 1.1,
+              "comparable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "get_device_realtime",
+      "arguments": {
+        "device_id": "INV-12.PV03"
+      },
+      "response": {
+        "ok": true,
+        "summary": "INV-12.PV03 telemetry as of 2026-12-05T15:35:00+08:00.",
+        "as_of": "2026-12-05T15:35:00+08:00",
+        "data": {
+          "string_id": "INV-12.PV03",
+          "inverter_id": "INV-12",
+          "mppt": 2,
+          "modules": 22,
+          "module_wp": 580,
+          "voltage_v": 824.0,
+          "current_a": 6.91,
+          "power_kw": 5.7,
+          "peer_ratio": 1.0,
+          "baseline_ratio": 1.0,
+          "status": "normal",
+          "low_since": null,
+          "est_loss_today_kwh": 6.8,
+          "optimizer_count": 22,
+          "comparable": true,
+          "reference_eligible": true,
+          "known_abnormal": false,
+          "low_run": 0,
+          "recovery_run": 0,
+          "as_of": "2026-12-05T15:35:00+08:00",
+          "data_age_s": 0
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "update_incident",
+      "arguments": {
+        "incident_id": "INC-0001",
+        "status": "resolved"
+      },
+      "response": {
+        "ok": true,
+        "summary": "Updated INC-0001: resolved.",
+        "as_of": "2026-12-05T15:35:00+08:00",
+        "data": {
+          "incident_id": "INC-0001",
+          "title": "Persistent module power/temperature deviation",
+          "status": "resolved",
+          "trigger": null,
+          "targets": [
+            "INV-12.PV03.M14"
+          ],
+          "assignee": "pe",
+          "hypotheses": [],
+          "root_cause": null,
+          "est_loss_kwh": null,
+          "est_loss_value": null,
+          "created_at": "2026-12-03T10:00:00+08:00",
+          "updated_at": "2026-12-05T15:35:00+08:00",
+          "resolved_at": "2026-12-05T15:35:00+08:00",
+          "last_stale_at": "2026-12-05T15:30:00+08:00",
+          "linked": {
+            "tasks": [
+              "T-0001"
+            ],
+            "commands": [],
+            "approvals": [],
+            "vendor_tickets": [
+              "VT-0001"
+            ],
+            "isolations": [
+              "ISO-0001"
+            ]
+          },
+          "timeline": [
+            {
+              "time": "2026-12-03T10:00:00+08:00",
+              "kind": "status",
+              "agent": "pe",
+              "status": "open"
+            },
+            {
+              "time": "2026-12-03T10:00:00+08:00",
+              "kind": "action",
+              "agent": "pe",
+              "tool_call": {
+                "method": "create_incident",
+                "path": null,
+                "params": {
+                  "title": "Persistent module power/temperature deviation",
+                  "targets": [
+                    "INV-12.PV03.M14"
+                  ],
+                  "idempotency_key": "micro",
+                  "assignee": null
+                },
+                "response_summary": "INC-0001: investigation opened."
+              }
+            },
+            {
+              "time": "2026-12-03T10:00:00+08:00",
+              "kind": "observation",
+              "agent": "pe",
+              "text": "INC-0001: investigation opened."
+            },
+            {
+              "time": "2026-12-03T10:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "create_task",
+                "path": null,
+                "params": {
+                  "type": "drone_inspection",
+                  "targets": [
+                    "INV-12.PV03"
+                  ],
+                  "asset_id": "D-02",
+                  "incident_id": "INC-0001",
+                  "reason": "Investigate observed module anomaly",
+                  "idempotency_key": "micro-inspect",
+                  "priority": null,
+                  "scheduled_for": null
+                },
+                "response_summary": "T-0001: in_progress."
+              }
+            },
+            {
+              "time": "2026-12-03T10:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "T-0001: in_progress."
+            },
+            {
+              "time": "2026-12-03T10:06:00+08:00",
+              "kind": "link",
+              "task_id": "T-0001",
+              "status": "completed"
+            },
+            {
+              "time": "2026-12-03T10:06:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "get_task",
+                "path": null,
+                "params": {
+                  "task_id": "T-0001"
+                },
+                "response_summary": "Task T-0001 status and observed result."
+              }
+            },
+            {
+              "time": "2026-12-03T10:06:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "Task T-0001 status and observed result."
+            },
+            {
+              "time": "2026-12-03T10:06:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "create_vendor_ticket",
+                "path": null,
+                "params": {
+                  "target": "INV-12.PV03.M14",
+                  "incident_id": "INC-0001",
+                  "symptom": "Observed module power deficit and excess temperature",
+                  "evidence": [
+                    "optimizer:INV-12.PV03.M14@2026-12-02",
+                    "task:T-0001"
+                  ],
+                  "idempotency_key": "vendor"
+                },
+                "response_summary": "VT-0001: simulated request submitted; no warranty determination."
+              }
+            },
+            {
+              "time": "2026-12-03T10:06:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "VT-0001: simulated request submitted; no warranty determination."
+            },
+            {
+              "time": "2026-12-04T15:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "get_vendor_ticket",
+                "path": null,
+                "params": {
+                  "ticket_id": "VT-0001"
+                },
+                "response_summary": "VT-0001: visit_scheduled."
+              }
+            },
+            {
+              "time": "2026-12-04T15:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "VT-0001: visit_scheduled."
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "get_vendor_ticket",
+                "path": null,
+                "params": {
+                  "ticket_id": "VT-0001"
+                },
+                "response_summary": "VT-0001: technician_arrived."
+              }
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "VT-0001: technician_arrived."
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "request_isolation",
+                "path": null,
+                "params": {
+                  "target": "INV-12.PV03",
+                  "incident_id": "INC-0001",
+                  "reason": "Replace observed faulty module",
+                  "duration_minutes": 120,
+                  "idempotency_key": "isolate"
+                },
+                "response_summary": "ISO-0001: manager or human approval required before isolation."
+              }
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "ISO-0001: manager or human approval required before isolation."
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "action",
+              "agent": "mgr",
+              "tool_call": {
+                "method": "decide_isolation",
+                "path": null,
+                "params": {
+                  "isolation_id": "ISO-0001",
+                  "decision": "approve",
+                  "idempotency_key": "approve-isolation",
+                  "comment": null
+                },
+                "response_summary": "ISO-0001: active."
+              }
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "observation",
+              "agent": "mgr",
+              "text": "ISO-0001: active."
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "get_isolation",
+                "path": null,
+                "params": {
+                  "isolation_id": "ISO-0001"
+                },
+                "response_summary": "ISO-0001: active."
+              }
+            },
+            {
+              "time": "2026-12-05T14:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "ISO-0001: active."
+            },
+            {
+              "time": "2026-12-05T15:00:00+08:00",
+              "kind": "action",
+              "agent": "ops",
+              "tool_call": {
+                "method": "complete_module_replacement",
+                "path": null,
+                "params": {
+                  "isolation_id": "ISO-0001",
+                  "module_id": "INV-12.PV03.M14",
+                  "evidence": [
+                    "optimizer:INV-12.PV03.M14@2026-12-02",
+                    "task:T-0001"
+                  ],
+                  "idempotency_key": "replace"
+                },
+                "response_summary": "Simulated module replacement recorded; observed recovery still requires verification."
+              }
+            },
+            {
+              "time": "2026-12-05T15:00:00+08:00",
+              "kind": "observation",
+              "agent": "ops",
+              "text": "Simulated module replacement recorded; observed recovery still requires verification."
+            },
+            {
+              "time": "2026-12-05T15:35:00+08:00",
+              "kind": "status",
+              "agent": "pe",
+              "status": "resolved"
+            }
+          ],
+          "metrics": {}
+        }
+      }
+    },
+    {
+      "role": "ops",
+      "tool": "get_vendor_ticket",
+      "arguments": {
+        "ticket_id": "VT-0001"
+      },
+      "response": {
+        "ok": true,
+        "summary": "VT-0001: closed.",
+        "as_of": "2026-12-05T15:35:00+08:00",
+        "data": {
+          "ticket_id": "VT-0001",
+          "target": "INV-12.PV03.M14",
+          "incident_id": "INC-0001",
+          "symptom": "Observed module power deficit and excess temperature",
+          "evidence": [
+            {
+              "ref": "optimizer:INV-12.PV03.M14@2026-12-02",
+              "observed_at": "2026-12-02T18:00:00+08:00",
+              "finding": "optimizer_joint_power_temperature"
+            },
+            {
+              "ref": "task:T-0001",
+              "observed_at": "2026-12-03T10:06:00+08:00",
+              "finding": "hotspot"
+            }
+          ],
+          "created_by": "ops",
+          "created_at": "2026-12-03T10:06:00+08:00",
+          "status": "closed",
+          "simulated": true,
+          "reply_due_at": "2026-12-04T15:00:00+08:00",
+          "reply": {
+            "at": "2026-12-04T15:00:00+08:00",
+            "simulated": true,
+            "text": "Hardware evidence received; simulated technician visit scheduled. Warranty and charges undetermined."
+          },
+          "visit_at": "2026-12-05T14:00:00+08:00",
+          "visited_at": "2026-12-05T14:00:00+08:00",
+          "warranty_decision": null,
+          "charge_rm": null,
+          "hardware_evidence": true,
+          "service": "Simulated component service; no external message sent.",
+          "closed_at": "2026-12-05T15:35:00+08:00",
+          "resolution": "Observed post-replacement power and temperature recovery verified."
+        }
+      }
+    },
+    {
+      "role": "pe",
+      "tool": "get_optimizer_findings",
+      "arguments": {
+        "plant_id": "plant-a"
+      },
+      "response": {
+        "ok": true,
+        "summary": "0 optimizer findings from persisted daily evidence.",
+        "as_of": "2026-12-05T18:00:00+08:00",
+        "data": {
+          "day": "2026-12-05",
+          "as_of": "2026-12-05T18:00:00+08:00",
+          "pending": false,
+          "findings": [],
+          "finding_total": 0,
+          "daystats": [
+            {
+              "device_id": "INV-12.PV01.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 1.0,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.7,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.8,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M06",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M07",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.97,
+              "median_temperature_delta_c": -0.6,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M08",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -1.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M09",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M10",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M11",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -1.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M12",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.6,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M13",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -1.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M14",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M15",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -1.0,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M16",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M17",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.6,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M18",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.9,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M19",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M20",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M21",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV01.M22",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.8,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.5,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M06",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": -0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M07",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": 0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M08",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M09",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M10",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.9,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M11",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M12",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M13",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M14",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.03,
+              "median_temperature_delta_c": -0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M15",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M16",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.9,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M17",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M18",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.6,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M19",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 0.5,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M20",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.01,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M21",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV02.M22",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.98,
+              "median_temperature_delta_c": -0.3,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M01",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.0,
+              "median_temperature_delta_c": 1.4,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M02",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.1,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M03",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": 0.0,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M04",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.03,
+              "median_temperature_delta_c": -0.6,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M05",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 1.02,
+              "median_temperature_delta_c": -0.2,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            },
+            {
+              "device_id": "INV-12.PV03.M06",
+              "consecutive_comparable_days": 0,
+              "day": "2026-12-05",
+              "comparable": true,
+              "coverage_minutes": 340.0,
+              "joint_coverage_minutes": 0.0,
+              "median_power_ratio": 0.99,
+              "median_temperature_delta_c": 0.8,
+              "hit": false,
+              "evidence_at": "2026-12-05T18:00:00+08:00",
+              "current_resolution": null
+            }
+          ],
+          "total": 396,
+          "truncated": true,
+          "next_cursor": "NTA=",
+          "evidence_at": "2026-12-05T18:00:00+08:00"
+        },
+        "truncated": true,
+        "total": 396
+      }
+    },
+    {
+      "role": "mgr",
+      "tool": "submit_report",
+      "arguments": {
+        "plant_id": "plant-a",
+        "date": "2026-12-05",
+        "content": "Both observed issues recovered after intervention.",
+        "incident_ids": [
+          "INC-0002",
+          "INC-0001"
+        ],
+        "idempotency_key": "report"
+      },
+      "response": {
+        "ok": true,
+        "summary": "RPT-0001: daily report stored.",
+        "as_of": "2026-12-05T18:00:00+08:00",
+        "data": {
+          "report_id": "RPT-0001",
+          "plant_id": "plant-a",
+          "date": "2026-12-05",
+          "content": "Both observed issues recovered after intervention.",
+          "incident_ids": [
+            "INC-0002",
+            "INC-0001"
+          ],
+          "created_by": "mgr",
+          "created_at": "2026-12-05T18:00:00+08:00",
+          "status": "submitted",
+          "data_cutoff": "2026-12-05T18:00:00+08:00"
+        }
+      }
+    },
+    {
+      "role": "mgr",
+      "tool": "list_reports",
+      "arguments": {
+        "plant_id": "plant-a"
+      },
+      "response": {
+        "ok": true,
+        "summary": "1 stored reports.",
+        "as_of": "2026-12-05T18:00:00+08:00",
+        "data": {
+          "items": [
+            {
+              "report_id": "RPT-0001",
+              "plant_id": "plant-a",
+              "date": "2026-12-05",
+              "content": "Both observed issues recovered after intervention.",
+              "incident_ids": [
+                "INC-0002",
+                "INC-0001"
+              ],
+              "created_by": "mgr",
+              "created_at": "2026-12-05T18:00:00+08:00",
+              "status": "submitted",
+              "data_cutoff": "2026-12-05T18:00:00+08:00"
+            }
+          ],
+          "next_cursor": null,
+          "total": 1,
+          "truncated": false
+        },
+        "truncated": false,
+        "total": 1
+      }
+    }
+  ]
+}

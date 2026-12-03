@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "all branches DC from strings",
+      "passed": true,
+      "detail": 0.0021172000000000005
+    },
+    {
+      "name": "all branches inverter efficiency",
+      "passed": true,
+      "detail": 0.000866540284360167
+    },
+    {
+      "name": "main effective meter energy balance",
+      "passed": true,
+      "detail": 6.840000000000401e-05
+    },
+    {
+      "name": "rain effective meter energy balance",
+      "passed": true,
+      "detail": 6.840000000000401e-05
+    },
+    {
+      "name": "shading effective meter energy balance",
+      "passed": true,
+      "detail": 6.840000000000401e-05
+    },
+    {
+      "name": "comm effective meter energy balance",
+      "passed": true,
+      "detail": 6.840000000000401e-05
+    },
+    {
+      "name": "optimizer sum matches physical string (includes telemetry rounding)",
+      "passed": true,
+      "detail": 0.004388000000000033
+    },
+    {
+      "name": "historical curtailment visible",
+      "passed": true,
+      "detail": [
+        1405.483,
+        1500.0,
+        21
+      ]
+    },
+    {
+      "name": "all rainy intervals below40percent clear POA",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "2026-11-22 scripted rain volume",
+      "passed": true,
+      "detail": 25.0
+    },
+    {
+      "name": "2026-12-01 scripted rain volume",
+      "passed": true,
+      "detail": 1.02
+    },
+    {
+      "name": "2026-12-06 scripted rain volume",
+      "passed": true,
+      "detail": 6.52
+    },
+    {
+      "name": "fan repair cools afterwards",
+      "passed": true,
+      "detail": 48.1
+    },
+    {
+      "name": "historical losses match seeded counterfactual physical chain",
+      "passed": true,
+      "detail": {
+        "HI-0909": 0.0005,
+        "HI-0918": -0.0003,
+        "HI-1004": -0.0003,
+        "HI-1015": 0.0,
+        "HI-1027": 0.0001,
+        "HI-1121": -0.0003
+      }
+    }
+  ]
+}

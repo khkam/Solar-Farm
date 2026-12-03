@@ -1,0 +1,88 @@
+{
+  "station": {
+    "stationCode": "NE=51000001",
+    "stationName": "Demo Plant A (virtual)",
+    "stationAddr": "Selangor, Malaysia (virtual site)",
+    "latitude": 3.03,
+    "longitude": 101.58,
+    "utc_offset_h": 8,
+    "cod": "2025-04-01",
+    "tariff_per_kwh": 0.22,
+    "currency": "MYR"
+  },
+  "module": {
+    "pmax_w": 580,
+    "vmp": 42.6,
+    "imp": 13.62,
+    "voc": 50.9,
+    "isc": 14.5,
+    "gamma_p": -0.0034,
+    "beta_voc": -0.0025,
+    "alpha_isc": 0.0005,
+    "sapm_a": -3.47,
+    "sapm_b": -0.0594
+  },
+  "array": {
+    "tilt_deg": 12,
+    "azimuth_deg": 180,
+    "albedo": 0.2,
+    "modules_per_string": 22,
+    "strings_per_inverter": 18,
+    "strings_per_mppt": 2,
+    "dc_wiring_loss": 0.015,
+    "mismatch_sd": 0.012,
+    "baseline_soiling_per_day": 0.0015,
+    "rain_washoff_per_mm": 0.06
+  },
+  "inverter": {
+    "count": 12,
+    "rated_kw": 185,
+    "mppt_count": 9,
+    "max_pv_keys": 28,
+    "max_mppt_keys": 10,
+    "model": "String inverter 185 kW (simulated)",
+    "ac_line_v": 800,
+    "power_factor": 0.998,
+    "derate_start_c": 72,
+    "derate_full_c": 98
+  },
+  "meter": {
+    "line_v": 11000,
+    "active_power_unit": "kW",
+    "loss_frac": 0.012
+  },
+  "ess": {
+    "enabled": true,
+    "capacity_kwh": 1000,
+    "max_kw": 500,
+    "charge_window_h": [
+      10.5,
+      14.5
+    ],
+    "charge_kw": 250,
+    "discharge_window_h": [
+      19.0,
+      22.0
+    ],
+    "discharge_kw": 300,
+    "soc_min": 0.12,
+    "soc_max": 0.95,
+    "round_trip_eff": 0.92,
+    "soh": 98.0
+  },
+  "aux_kw": {
+    "day": 4.0,
+    "night": 2.5
+  },
+  "optimizers": {
+    "inverter": 12,
+    "module_sd": 0.015,
+    "model": "Smart PV optimizer 600 W (simulated)",
+    "efficiency": 0.99
+  },
+  "ac_distribution": {
+    "enabled": true,
+    "line_v": 400,
+    "power_factor": 0.95
+  }
+}

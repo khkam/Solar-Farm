@@ -1,0 +1,54 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "all branches DC from strings",
+      "passed": false,
+      "detail": 0.062755
+    },
+    {
+      "name": "all branches inverter efficiency",
+      "passed": true,
+      "detail": 0.0007000793021412153
+    },
+    {
+      "name": "optimizer sum matches physical string",
+      "passed": false,
+      "detail": 0.03398593101110268
+    },
+    {
+      "name": "historical curtailment visible",
+      "passed": true,
+      "detail": [
+        1410.925,
+        1500.0,
+        22
+      ]
+    },
+    {
+      "name": "all rainy intervals below40percent clear POA",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "2026-11-22 scripted rain volume",
+      "passed": true,
+      "detail": 25.0
+    },
+    {
+      "name": "2026-12-01 scripted rain volume",
+      "passed": true,
+      "detail": 1.02
+    },
+    {
+      "name": "2026-12-06 scripted rain volume",
+      "passed": true,
+      "detail": 6.52
+    },
+    {
+      "name": "fan repair cools afterwards",
+      "passed": true,
+      "detail": 47.8
+    }
+  ]
+}
